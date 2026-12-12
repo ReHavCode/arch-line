@@ -205,11 +205,3 @@ option:checked{
          hover:text-main-orange
          transition duration-200;
 }
-
-/* For message empty fields */
-  /* .field-error {
-    @apply mt-1 text-sm text-red-600;
-  }
-  .hidden {
-    display: none;
-  } */

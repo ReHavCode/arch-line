@@ -1,5 +1,3 @@
-
-
 const express = require("express");
 // * Import controllers
 const projectExecutiveController = require("../../controllers/pages/project-executive.controller");
@@ -9,11 +7,13 @@ const isValidObjectId = require("../../middlewares/validate-object-id.middleware
 const router = express.Router();
 // * ================================================ building pages =============================================
 
-router.route("/:projectExecutiveId").get(isValidObjectId(["projectExecutiveId"]) , projectExecutiveController.projectExecutivePage);
+router
+  .route("/:projectExecutiveId")
+  .get(
+    isValidObjectId(["projectExecutiveId"]),
+    projectExecutiveController.projectExecutivePage,
+  );
 
 // * =============================================================================================================
 
-
-
 module.exports = router;
-

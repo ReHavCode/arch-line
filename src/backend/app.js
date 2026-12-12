@@ -1,6 +1,3 @@
-
-
-
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
@@ -41,7 +38,6 @@ const dashboardPageRouter = require("./routes/pages/dashboard.page");
 const buildingsPageRouter = require("./routes/pages/buildings.page");
 const projectExecutivesPageRouter = require("./routes/pages/project-executive.page");
 
-
 const app = express(); // * Server
 
 // * Body parsers
@@ -66,19 +62,27 @@ app.use(applyIfNotMultipart(removeEmptyFields), applyIfNotMultipart(camelCase));
 
 // * APIs route
 
-app.use("/api/buildings" ,  buildingRouter);
-app.use("/api/project-executives"  , projectExecutiveRouter);
-app.use("/api/admins" ,  adminRouter);
-app.use("/api/auth"  ,  authRouter);
+app.use("/api/buildings", buildingRouter);
+app.use("/api/project-executives", projectExecutiveRouter);
+app.use("/api/admins", adminRouter);
+app.use("/api/auth", authRouter);
 
 // * Pages route
-app.use("/" , authPageMiddleware({required: false}) , homePageRouter); // home page
-app.use("/about" , aboutPageRouter); // about page
-app.use("/contact" , contactPageRouter); // contact page
-app.use("/login" , loginPageRouter); // login page
-app.use("/dashboard" , authPageMiddleware({required: true}) , dashboardPageRouter); // dashboard page
-app.use("/buildings" , authPageMiddleware({required: false}) , buildingsPageRouter);
-app.use("/project-executives" , projectExecutivesPageRouter); 
+app.use("/", authPageMiddleware({ required: false }), homePageRouter); // home page
+app.use("/about", aboutPageRouter); // about page
+app.use("/contact", contactPageRouter); // contact page
+app.use("/login", loginPageRouter); // login page
+app.use(
+  "/dashboard",
+  authPageMiddleware({ required: true }),
+  dashboardPageRouter,
+); // dashboard page
+app.use(
+  "/buildings",
+  authPageMiddleware({ required: false }),
+  buildingsPageRouter,
+);
+app.use("/project-executives", projectExecutivesPageRouter);
 
 // * For handling paths that do not exist in the project (not found middleware)
 app.use(notFoundMiddleware);

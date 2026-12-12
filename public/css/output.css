@@ -2320,11 +2320,6 @@ body {
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
 
-.text-gray-300 {
-  --tw-text-opacity: 1;
-  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
-}
-
 .text-gray-400 {
   --tw-text-opacity: 1;
   color: rgb(156 163 175 / var(--tw-text-opacity, 1));
@@ -2798,15 +2793,6 @@ option:checked{
   --tw-text-opacity: 1;
   color: rgb(255 103 31 / var(--tw-text-opacity, 1));
 }
-
-/* For message empty fields */
-
-/* .field-error {
-    @apply mt-1 text-sm text-red-600;
-  }
-  .hidden {
-    display: none;
-  } */
 
 @media (min-width: 640px) {
   .sm\:container {

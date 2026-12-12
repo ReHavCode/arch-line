@@ -5,20 +5,18 @@ const {
 
 // * Create profile image
 const create = async (imagePath) => {
-    const newProjectExecutiveImage = await ProjectExecutiveImageModel.create({
-      src: imagePath,
-    });
-    return newProjectExecutiveImage;
-
+  const newProjectExecutiveImage = await ProjectExecutiveImageModel.create({
+    src: imagePath,
+  });
+  return newProjectExecutiveImage;
 };
 
 // * Remove one profile image
 const remove = async (objectId) => {
-    const deleteResault = await ProjectExecutiveImageModel.deleteOne({
-      _id: objectId,
-    });
-    return deleteResault;
-
+  const deleteResault = await ProjectExecutiveImageModel.deleteOne({
+    _id: objectId,
+  });
+  return deleteResault;
 };
 
 module.exports = { create, remove };

@@ -1,19 +1,18 @@
-
-
-
-
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/output.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
     <script src="/dist/js/main.bundle.js" defer></script>
 
     <title><%= pageTitle %></title>
-</head>
-<body data-country="<%= building.country %>" data-city="<%= building.city %>" class=" font-sans">
-    
-  <% 
+  </head>
+  <body
+    data-country="<%= building.country %>"
+    data-city="<%= building.city %>"
+    class="font-sans"
+  >
+    <% 
     const marketSectors = [
       'بخش عمومی' ,
       'ضیافتی' ,
@@ -45,207 +44,420 @@
   %>
 
     <!-- * Sidebar -->
-      <%- include('../partials/sidebar') %>
+    <%- include('../partials/sidebar') %>
     <!-- * End of sidebar -->
 
-    
-    
-
     <!-- * Main content -->
-  <main class="flex-1 mr-0 md:mr-64  mt-[50px] md:mt-0">
-    <div class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4">
-        <h1 class="text-heading-medium font-bold mb-4 text-center text-main-orange">ویرایش اطلاعات پروژه !</h1>
+    <main class="flex-1 mr-0 md:mr-64 mt-[50px] md:mt-0">
+      <div
+        class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4"
+      >
+        <h1
+          class="text-heading-medium font-bold mb-4 text-center text-main-orange"
+        >
+          ویرایش اطلاعات پروژه !
+        </h1>
         <form id="building-form">
-            <!-- * Information building -->
-              <div>
-                <p class="text-body-large mb-2 font-bold">اطلاعات پروژه: </p>
-            <div class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start">
-
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="client">مشتری</label>
-                  <input value="<%= building ? building.client : '' %>" required class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" name="client" id="client" type="text"></div>
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="title">عنوان</label>
-                  <input value="<%= building ? building.title : '' %>" required name="title" id="title" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="text"></div>
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="start-date">تاریخ شروع</label><input value="<%= startDateInputValue %>" required min="1970-01-01" max="2026-12-31" name="startDate" id="start-date" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="date"></div>
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="end-date">تاریخ پایان</label><input required value="<%= endDateInputValue %>" min="2000-01-01" max="2026-12-31" name="endDate" id="end-date" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="date"></div>
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="country">کشور</label>
-                  <select required name="country" id="country" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
-<option value="ایران" class="!hover:bg-main-orange" <%= building.country === "ایران" ? "selected" : "" %> >ایران</option>
-                    <option value="آلمان" <%= building.country === "آلمان" ? "selected" : "" %> >آلمان</option> 
-                    <option value="ترکیه" <%= building.country === "ترکیه" ? "selected" : "" %> >ترکیه</option>
-                    <option value="فرانسه" <%= building.country === "فرانسه" ? "selected" : "" %> >فرانسه</option>
-                    <option value="آمریکا" <%= building.country === "آمریکا" ? "selected" : "" %> >آمریکا</option>
-                    <option value="کانادا" <%= building.country === "کانادا" ? "selected" : "" %> >کانادا</option>  
-                    <option value="ارمنستان" <%= building.country === "ارمنستان" ? "selected" : "" %> >ارمنستان</option>
-                  </select>
-                </div>
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="city">شهر</label>
-                  <select required name="city" id="city" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
-                  </select>
-                </div>
-
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="sequare-footage">فوت مربع</label><input value="<%= building ? building.squareFootage : '' %>" required id="sequare-footage" name="squareFootage" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]" type="number"></div>
-              
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="architects">معمار(ها)</label>
-              <select required name="architects[]" multiple id="architects" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
-                  
-                <% const selectedArchitects = building.architects || []; %>
-                
-                <% architects.forEach(architect => { %>
-                    <option value="<%= architect %>" <%= selectedArchitects.includes(architect) ? 'selected' : '' %> ><%= architect %></option>
-                <% }) %>
-
-                </select></div>
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                    <label for="market-sector">بخش(های) بازار</label>
-                  <select required name="marketSector[]" multiple id="market-sector" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md z-1">
-                    
-                    <% const selectedMarketSectors = building.marketSector || []; %>
-
-                    <% marketSectors.forEach(market => { %>
-                      <% console.log(market) %>
-                      <% console.log(selectedMarketSectors.includes(market)) %>
-                        <option value="<%= market %>" <%= selectedMarketSectors.includes(market) ? 'selected' : '' %> ><%= market %></option>
-                    <% }) %>
-
-                  </select>
-                
-                </div>
-
-                     
-                  <div class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3">
-                    <label for="">شناسه پرسنلی مدیر(ان) اجرایی</label>
-
-
-                    <div class="flex flex-col gap-y-2 col-span-" id="executives-wrapper">
-
-        <% if(building.projectExecutive && building.projectExecutive.length) { %>
-
-      <% building.projectExecutive.forEach(executive => { %>
-        <% if(building.projectExecutive.indexOf(executive) === 0){ %>
-                      <input value="<%= executive.employeeId %>" required type="number" name="projectExecutiveEmployeeId[]" class="h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" placeholder="شناسه پرسنلی" required>
-
-        <% }else{ %>
-            <div class="flex items-center gap-2 mb-2">
-                      <input value="<%= executive.employeeId %>" type="number" name="projectExecutiveEmployeeId[]" class="w-3/4 h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" placeholder="شناسه پرسنلی" required>
-              <button class="delete-btn">x</button>
-            </div>
-        <% } %>
-      <% }) %>
-          
-            <% }else{ %>
-                      <input required type="number" name="projectExecutiveEmployeeId[]" class="h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" placeholder="Employee ID" required>
-
-          <%  } %>
-
-                    </div>
-
-                    <button id="add-btn" type="button" class="text-sm text-main-orange self-start">+ یک مدیر اجرایی دیگر اضافه کنید</button>
-                  </div>
-
-
-               <hr class="col-span-12 border-orange-500 border">
-
-
-
-                <div class="col-span-12 sm:col-span-12 lg:col-span-4 flex flex-col gap-y-2"><label for="summary">خلاصه</label>
-                  <textarea required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="summary" id="summary" placeholder="شرح مختصر و کلی پروژه ..."><%= building.summary ? building.summary : '' %></textarea>
-                </div>
-
-             <div class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"><label for="desciption">شرح کامل</label><textarea required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="description" id="desciption" placeholder="اطلاعات تکمیلی در مورد پروژه ..."><%= building.description ? building.description : '' %></textarea></div>
-
-                <!-- * select map -->
-            </div>
+          <!-- * Information building -->
+          <div>
+            <p class="text-body-large mb-2 font-bold">اطلاعات پروژه:</p>
+            <div
+              class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start"
+            >
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="client">مشتری</label>
+                <input
+                  value="<%= building ? building.client : '' %>"
+                  required
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  name="client"
+                  id="client"
+                  type="text"
+                />
               </div>
-            <!-- * End of information building -->
-
-           <!-- * Images -->
-               <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
-                            <!-- * Map select -->
-               <div class="map col-span-12  max-h-[476px] mt-10">
-                <p class=" text-body-large mb-2 font-bold">انتخاب محل پروژه: </p>
-                <!-- * Search street -->
-                  <div class="search-box grid grid-cols-12">
-                     <input id="map-search" type="text" placeholder="Enter street name..." 
-           class="px-4 py-2 border rounded-tl-md focus:outline-none focus:ring-2 focus:ring-main-orange col-span-9 sm:col-span-10">
-               <button id="map-search-btn" type="button" class="bg-main-orange text-white px-3 py-1 rounded-tr-md col-span-3 sm:col-span-2 duration-200 hover:bg-hover-orange">جستجو</button>
-                  </div>
-                  <input type="number" id="latitude" step="any" class="hidden">
-                  <input type="number" id="longitude" step="any" class="hidden">
-                  <div id="map" class="h-[200px] lg:h-[400px] rounded-b-lg z-10"></div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="title">عنوان</label>
+                <input
+                  value="<%= building ? building.title : '' %>"
+                  required
+                  name="title"
+                  id="title"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  type="text"
+                />
               </div>
-              <p id="show-message-fill-map" class="hidden text-red-500 col-span-12">لطفا محل پروژه را انتخاب کنید.</p>
-              <!-- * End of map select -->
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="start-date">تاریخ شروع</label
+                ><input
+                  value="<%= startDateInputValue %>"
+                  required
+                  min="1970-01-01"
+                  max="2026-12-31"
+                  name="startDate"
+                  id="start-date"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  type="date"
+                />
+              </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="end-date">تاریخ پایان</label
+                ><input
+                  required
+                  value="<%= endDateInputValue %>"
+                  min="2000-01-01"
+                  max="2026-12-31"
+                  name="endDate"
+                  id="end-date"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  type="date"
+                />
+              </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="country">کشور</label>
+                <select
+                  required
+                  name="country"
+                  id="country"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                >
+                  <option
+                    value="ایران"
+                    class="!hover:bg-main-orange"
+                    <%= building.country === "ایران" ? "selected" : "" %>
+                  >
+                    ایران
+                  </option>
+                  <option
+                    value="آلمان"
+                    <%= building.country === "آلمان" ? "selected" : "" %>
+                  >
+                    آلمان
+                  </option>
+                  <option
+                    value="ترکیه"
+                    <%= building.country === "ترکیه" ? "selected" : "" %>
+                  >
+                    ترکیه
+                  </option>
+                  <option
+                    value="فرانسه"
+                    <%= building.country === "فرانسه" ? "selected" : "" %>
+                  >
+                    فرانسه
+                  </option>
+                  <option
+                    value="آمریکا"
+                    <%= building.country === "آمریکا" ? "selected" : "" %>
+                  >
+                    آمریکا
+                  </option>
+                  <option
+                    value="کانادا"
+                    <%= building.country === "کانادا" ? "selected" : "" %>
+                  >
+                    کانادا
+                  </option>
+                  <option
+                    value="ارمنستان"
+                    <%= building.country === "ارمنستان" ? "selected" : "" %>
+                  >
+                    ارمنستان
+                  </option>
+                </select>
+              </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="city">شهر</label>
+                <select
+                  required
+                  name="city"
+                  id="city"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                ></select>
+              </div>
 
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="sequare-footage">فوت مربع</label
+                ><input
+                  value="<%= building ? building.squareFootage : '' %>"
+                  required
+                  id="sequare-footage"
+                  name="squareFootage"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                  type="number"
+                />
+              </div>
+
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="architects">معمار(ها)</label>
+                <select
+                  required
+                  name="architects[]"
+                  multiple
+                  id="architects"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                >
+                  <% const selectedArchitects = building.architects || []; %>
+
+                  <% architects.forEach(architect => { %>
+                  <option
+                    value="<%= architect %>"
+                    <%= selectedArchitects.includes(architect) ? 'selected' : '' %>
+                  >
+                    <%= architect %>
+                  </option>
+                  <% }) %>
+                </select>
+              </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="market-sector">بخش(های) بازار</label>
+                <select
+                  required
+                  name="marketSector[]"
+                  multiple
+                  id="market-sector"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md z-1"
+                >
+                  <% const selectedMarketSectors = building.marketSector || []; %>
+
+                  <% marketSectors.forEach(market => { %>
+                  <% console.log(market) %>
+                  <% console.log(selectedMarketSectors.includes(market)) %>
+                  <option
+                    value="<%= market %>"
+                    <%= selectedMarketSectors.includes(market) ? 'selected' : '' %>
+                  >
+                    <%= market %>
+                  </option>
+                  <% }) %>
+                </select>
+              </div>
+
+              <div
+                class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3"
+              >
+                <label for="">شناسه پرسنلی مدیر(ان) اجرایی</label>
+
+                <div
+                  class="flex flex-col gap-y-2 col-span-"
+                  id="executives-wrapper"
+                >
+                  <% if(building.projectExecutive && building.projectExecutive.length) { %>
+
+                  <% building.projectExecutive.forEach(executive => { %>
+                  <% if(building.projectExecutive.indexOf(executive) === 0){ %>
+                  <input
+                    value="<%= executive.employeeId %>"
+                    required
+                    type="number"
+                    name="projectExecutiveEmployeeId[]"
+                    class="h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none"
+                    placeholder="شناسه پرسنلی"
+                    required
+                  />
+
+                  <% }else{ %>
+                  <div class="flex items-center gap-2 mb-2">
+                    <input
+                      value="<%= executive.employeeId %>"
+                      type="number"
+                      name="projectExecutiveEmployeeId[]"
+                      class="w-3/4 h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none"
+                      placeholder="شناسه پرسنلی"
+                      required
+                    />
+                    <button class="delete-btn">x</button>
+                  </div>
+                  <% } %>
+                  <% }) %>
+
+                  <% }else{ %>
+                  <input
+                    required
+                    type="number"
+                    name="projectExecutiveEmployeeId[]"
+                    class="h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none"
+                    placeholder="Employee ID"
+                    required
+                  />
+
+                  <%  } %>
+                </div>
+
+                <button
+                  id="add-btn"
+                  type="button"
+                  class="text-sm text-main-orange self-start"
+                >
+                  + یک مدیر اجرایی دیگر اضافه کنید
+                </button>
+              </div>
+
+              <hr class="col-span-12 border-orange-500 border" />
+
+              <div
+                class="col-span-12 sm:col-span-12 lg:col-span-4 flex flex-col gap-y-2"
+              >
+                <label for="summary">خلاصه</label>
+                <textarea
+                  required
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]"
+                  name="summary"
+                  id="summary"
+                  placeholder="شرح مختصر و کلی پروژه ..."
+                >
+<%= building.summary ? building.summary : '' %></textarea>
+              </div>
+
+              <div
+                class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"
+              >
+                <label for="desciption">شرح کامل</label
+                ><textarea
+                  required
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]"
+                  name="description"
+                  id="desciption"
+                  placeholder="اطلاعات تکمیلی در مورد پروژه ..."
+                >
+<%= building.description ? building.description : '' %></textarea>
+              </div>
+
+              <!-- * select map -->
+            </div>
+          </div>
+          <!-- * End of information building -->
+
+          <!-- * Images -->
+          <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
+            <!-- * Map select -->
+            <div class="map col-span-12 max-h-[476px] mt-10">
+              <p class="text-body-large mb-2 font-bold">انتخاب محل پروژه:</p>
+              <!-- * Search street -->
+              <div class="search-box grid grid-cols-12">
+                <input
+                  id="map-search"
+                  type="text"
+                  placeholder="Enter street name..."
+                  class="px-4 py-2 border rounded-tl-md focus:outline-none focus:ring-2 focus:ring-main-orange col-span-9 sm:col-span-10"
+                />
+                <button
+                  id="map-search-btn"
+                  type="button"
+                  class="bg-main-orange text-white px-3 py-1 rounded-tr-md col-span-3 sm:col-span-2 duration-200 hover:bg-hover-orange"
+                >
+                  جستجو
+                </button>
+              </div>
+              <input type="number" id="latitude" step="any" class="hidden" />
+              <input type="number" id="longitude" step="any" class="hidden" />
+              <div
+                id="map"
+                class="h-[200px] lg:h-[400px] rounded-b-lg z-10"
+              ></div>
+            </div>
+            <p
+              id="show-message-fill-map"
+              class="hidden text-red-500 col-span-12"
+            >
+              لطفا محل پروژه را انتخاب کنید.
+            </p>
+            <!-- * End of map select -->
 
             <!-- * Images building -->
             <div class="images-container col-span-12 grid grid-cols-12 mt-10">
               <div class="images col-span-12 h-full">
-                  <p class=" text-body-large mb-2 font-bold">تصاویر پروژه: </p>
-                  <div class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg">
-                    <label for="file-upload" class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400">
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7 md:size-10 text-gray-400">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>
-<span class="text-gray-600 text-body-regular text-center">فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک کنید</span>
-<input id="file-upload" type="file" class="hidden" multiple >
+                <p class="text-body-large mb-2 font-bold">تصاویر پروژه:</p>
+                <div
+                  class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg"
+                >
+                  <label
+                    for="file-upload"
+                    class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="2"
+                      stroke="currentColor"
+                      class="size-7 md:size-10 text-gray-400"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
+                      />
+                    </svg>
+                    <span class="text-gray-600 text-body-regular text-center"
+                      >فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک
+                      کنید</span
+                    >
+                    <input
+                      id="file-upload"
+                      type="file"
+                      class="hidden"
+                      multiple
+                    />
+                  </label>
 
-
-
-                      
-
-                    </label>
-
-
-<div id="preview" class="flex flex-wrap mt-4 gap-2 justify-center w-full">
-
-  <% building.images.forEach(image => { %>
-      <div class="relative inline-block m-2">
-    <img  class="aspect-square object-cover rounded-md border border-gray-300 size-[250px]" src="<%= image.src %>" alt="profile-image-project-executive">
-    <button type="button" class="delete-image-btn absolute top-0 right-0 bg-red-500 text-white w-7 h-7 hover:bg-red-700 duration-200 flex items-center justify-center text-xl">x</button>
-  </div>
-  <% }) %>
-
-</div>
-
-
-
+                  <div
+                    id="preview"
+                    class="flex flex-wrap mt-4 gap-2 justify-center w-full"
+                  >
+                    <% building.images.forEach(image => { %>
+                    <div class="relative inline-block m-2">
+                      <img
+                        class="aspect-square object-cover rounded-md border border-gray-300 size-[250px]"
+                        src="<%= image.src %>"
+                        alt="profile-image-project-executive"
+                      />
+                      <button
+                        type="button"
+                        class="delete-image-btn absolute top-0 right-0 bg-red-500 text-white w-7 h-7 hover:bg-red-700 duration-200 flex items-center justify-center text-xl"
+                      >
+                        x
+                      </button>
+                    </div>
+                    <% }) %>
                   </div>
+                </div>
               </div>
-
-
-
-
-
-            </div> 
-            <p id="show-message-fill-building-image" class="text-red-500 hidden col-span-12"></p>
-
-          <button id="add-building-form-btn" class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[80px] block" type="submit">ویرایش</button>  
-
-
-
             </div>
-           <!-- * End of images -->
+            <p
+              id="show-message-fill-building-image"
+              class="text-red-500 hidden col-span-12"
+            ></p>
 
-
-            </div>
-
-
-
-          </form>
-          
-    </div>
-  </main>
-  <!-- * End of main content -->
-
-
-
-
-</body>
+            <button
+              id="add-building-form-btn"
+              class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[80px] block"
+              type="submit"
+            >
+              ویرایش
+            </button>
+          </div>
+          <!-- * End of images -->
+        </form>
+      </div>
+    </main>
+    <!-- * End of main content -->
+  </body>
 </html>
-
-

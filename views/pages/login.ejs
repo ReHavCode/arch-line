@@ -1,46 +1,78 @@
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/output.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
     <script src="/dist/js/main.bundle.js" defer></script>
     <title><%= pageTitle %></title>
-</head>
-<body class="h-screen w-screen">
-    
-    <div style="background-image: url('<%= backgroundImage %>');" class="size-full bg-cover bg-center flex justify-center items-center">
-        <form id="form-login" class="p-10 backdrop-blur-sm rounded-3xl shadow-2xl relative z-40 ">
-            <p class="text-red-500 text-md font-semibold mb-1 hidden" id="login-form-result">ایمیل یا رمز عبور نادرست.</p>
+  </head>
+  <body class="h-screen w-screen">
+    <div
+      style="background-image: url('<%= backgroundImage %>');"
+      class="size-full bg-cover bg-center flex justify-center items-center"
+    >
+      <form
+        id="form-login"
+        class="p-10 backdrop-blur-sm rounded-3xl shadow-2xl relative z-40"
+      >
+        <p
+          class="text-red-500 text-md font-semibold mb-1 hidden"
+          id="login-form-result"
+        >
+          ایمیل یا رمز عبور نادرست.
+        </p>
 
-            <div class="form-container flex flex-col gap-y-6">
-                <div class="email flex flex-col gap-y-[2px]">
-                <label for="email-login-input"  class="text-white text-body-small">ایمیل</label>
-                <input  id="email-login-input" placeholder="r.heihavand2002@gmaiil.com" class="rounded-sm min-h-[40px] placeholder:text-sm peer border sm:min-w-[350px] ps-3 pe-6 py-1 caret-main-orange text-gray-900 outline-none" type="email" name="email">            </div>
+        <div class="form-container flex flex-col gap-y-6">
+          <div class="email flex flex-col gap-y-[2px]">
+            <label for="email-login-input" class="text-white text-body-small"
+              >ایمیل</label
+            >
+            <input
+              id="email-login-input"
+              placeholder="r.heihavand2002@gmaiil.com"
+              class="rounded-sm min-h-[40px] placeholder:text-sm peer border sm:min-w-[350px] ps-3 pe-6 py-1 caret-main-orange text-gray-900 outline-none"
+              type="email"
+              name="email"
+            />
+          </div>
 
-            <div class="password flex flex-col gap-y-[2px]">
-                <label for="password-login-input"  class="text-white text-body-small">رمز عبور</label>
-                <input id="password-login-input" placeholder="12Reza@He"  class="rounded-sm min-h-[40px] placeholder:text-sm border sm:min-w-[350px] ps-3 pe-6 py-1 caret-main-orange text-gray-900 outline-none" type="password" name="password">
-            </div>
+          <div class="password flex flex-col gap-y-[2px]">
+            <label for="password-login-input" class="text-white text-body-small"
+              >رمز عبور</label
+            >
+            <input
+              id="password-login-input"
+              placeholder="12Reza@He"
+              class="rounded-sm min-h-[40px] placeholder:text-sm border sm:min-w-[350px] ps-3 pe-6 py-1 caret-main-orange text-gray-900 outline-none"
+              type="password"
+              name="password"
+            />
+          </div>
 
-            <div class="flex justify-between items-center">
-                <div class="flex flex-rowitems-center gap-x-1">                    
-                    <input type="checkbox" name="rememberMe" id="remember-me" class="accent-main-orange outline-none">
-                    <span id="remember-me-btn" class="text-white text-[14px] hover:text-main-orange duration-200 cursor-pointer">مرا به خاطر بسپار</span>
-                </div>
-                <button class="border-none text-white min-w-[100px] bg-main-orange px-4 py-2 rounded-md hover:bg-hover-orange duration-200">ورود</button>
+          <div class="flex justify-between items-center">
+            <div class="flex flex-rowitems-center gap-x-1">
+              <input
+                type="checkbox"
+                name="rememberMe"
+                id="remember-me"
+                class="accent-main-orange outline-none"
+              />
+              <span
+                id="remember-me-btn"
+                class="text-white text-[14px] hover:text-main-orange duration-200 cursor-pointer"
+                >مرا به خاطر بسپار</span
+              >
             </div>
-            </div>
-        </form>
+            <button
+              class="border-none text-white min-w-[100px] bg-main-orange px-4 py-2 rounded-md hover:bg-hover-orange duration-200"
+            >
+              ورود
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
     <div class="size-full absolute inset-0 bg-black bg-opacity-20"></div>
-
-
-</body>
+  </body>
 </html>
-
-

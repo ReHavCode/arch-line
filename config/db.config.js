@@ -1,5 +1,3 @@
-
-
 const mongoose = require("mongoose");
 
 // * Connect To MongoDB With ODM Mongoose

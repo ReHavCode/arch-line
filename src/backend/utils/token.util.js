@@ -1,7 +1,4 @@
-
-
 const jwt = require("jsonwebtoken");
-
 
 // * Generate Access Token when loged in successfuly
 
@@ -15,7 +12,7 @@ const createAccessToken = (user) => {
       role: user.role,
     },
     process.env.ACCESS_TOKEN_SECRET,
-    { expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || "15m" }
+    { expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || "15m" },
   );
 };
 
@@ -24,12 +21,9 @@ const createAccessToken = (user) => {
 const createRefreshToken = (user) => {
   console.log("REFRESH_TOKEN_SECRET:", process.env.REFRESH_TOKEN_SECRET);
 
-  return jwt.sign(
-    { sub: user._id },
-    process.env.REFRESH_TOKEN_SECRET,
-    { expiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN || "7d" }
-  );
+  return jwt.sign({ sub: user._id }, process.env.REFRESH_TOKEN_SECRET, {
+    expiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN || "7d",
+  });
 };
 
-module.exports = {createAccessToken , createRefreshToken}
-
+module.exports = { createAccessToken, createRefreshToken };

@@ -1,21 +1,27 @@
-
-
-        <section class="hero-section">
-            <!--* Hero background image -->
-            <div style="background-image: url('<%= heroImage %>');" class="h-[500px] bg-cover bg-center relative">
-                <!--* Content -->
-                <div class="content pt-[150px] relative z-10">
-                    <div class="container mx-auto px-10 grid grid-cols-12 gap-y-4">
-                        <h1 class="text-heading-medium font-bold text-white col-span-12"><%= heroTitle %></h1>
-                        <hr class="w-[70px] md:w-[130px] border mt-[10px] border-main-orange col-span-12">
-                        <p class="col-span-12 md:col-span-6  lg:col-span-4 text-body-regular text-white"><%= heroContent %></p>
-                    </div>      
-                </div>
-                <!--* Overlay -->
-                <div class="overlay absolute bg-black bg-opacity-70 inset-0"></div>
-                <!--* End Hero background image -->
-            </div>
-
-
-        </section>
-
+<section class="hero-section">
+  <!--* Hero background image -->
+  <div
+    style="background-image: url('<%= heroImage %>');"
+    class="h-[500px] bg-cover bg-center relative"
+  >
+    <!--* Content -->
+    <div class="content pt-[150px] relative z-10">
+      <div class="container mx-auto px-10 grid grid-cols-12 gap-y-4">
+        <h1 class="text-heading-medium font-bold text-white col-span-12">
+          <%= heroTitle %>
+        </h1>
+        <hr
+          class="w-[70px] md:w-[130px] border mt-[10px] border-main-orange col-span-12"
+        />
+        <p
+          class="col-span-12 md:col-span-6 lg:col-span-4 text-body-regular text-white"
+        >
+          <%= heroContent %>
+        </p>
+      </div>
+    </div>
+    <!--* Overlay -->
+    <div class="overlay absolute bg-black bg-opacity-70 inset-0"></div>
+    <!--* End Hero background image -->
+  </div>
+</section>

@@ -1,200 +1,297 @@
-
-
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/output.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
     <script src="/dist/js/main.bundle.js" defer></script>
 
     <title><%= pageTitle %></title>
-</head>
-<body class=" font-sans">
-    
-
-
+  </head>
+  <body class="font-sans">
     <!-- * Sidebar -->
-      <%- include('../partials/sidebar') %>
+    <%- include('../partials/sidebar') %>
     <!-- * End of sidebar -->
 
-    
-    
     <!-- * Mobile menu button -->
     <div class="md:hidden fixed z-50 left-4 top-4">
-        <button id="sidebar-btn" class="rounded text-gray-800 bg-white p-2 shadow">☰</button>
+      <button
+        id="sidebar-btn"
+        class="rounded text-gray-800 bg-white p-2 shadow"
+      >
+        ☰
+      </button>
     </div>
     <!-- * End of Mobile menu button -->
 
     <!-- * Main content -->
-  <main class="flex-1 mr-0 md:mr-64  mt-[50px] md:mt-0">
-    <div class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4">
-        <h1 class="text-heading-medium font-bold mb-4 text-center text-main-orange">ثبت نام مدیر اجرایی !</h1>
+    <main class="flex-1 mr-0 md:mr-64 mt-[50px] md:mt-0">
+      <div
+        class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4"
+      >
+        <h1
+          class="text-heading-medium font-bold mb-4 text-center text-main-orange"
+        >
+          ثبت نام مدیر اجرایی !
+        </h1>
         <form id="project-executive-form">
-            <!-- * Information building -->
-              <div>
-                <p class="text-body-large mb-2 font-bold">اطلاعات مدیر اجرایی پروژه:</p>
-            <div class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start">
+          <!-- * Information building -->
+          <div>
+            <p class="text-body-large mb-2 font-bold">
+              اطلاعات مدیر اجرایی پروژه:
+            </p>
+            <div
+              class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start"
+            >
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="first-name">نام</label>
+                <input
+                  required
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  name="firstName"
+                  id="first-name"
+                  type="text"
+                />
+              </div>
 
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="first-name">نام</label>
-                  <input required class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" name="firstName" id="first-name" type="text">
-                    <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-                </div>
-                  
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="last-name">نام خانوادگی</label>
-                  <input required name="lastName" id="last-name" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="text">
-                    <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-                </div>
-                
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
-                  <label for="country">کشور</label>
-                  <select required name="country" id="country" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
-                    <option value="ایران" class="!hover:bg-main-orange">ایران</option>
-                    <option value="آمریکا">آمریکا</option>
-                    <option value="آلمان">آلمان</option> 
-                    <option value="فرانسه">فرانسه</option>
-                    <option value="کانادا">کانادا</option>  
-                  </select>
-                                      <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-                </div>
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="city">City</label>
-                  <select required name="city" id="city" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
-                  </select>
-                                      <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-                </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="last-name">نام خانوادگی</label>
+                <input
+                  required
+                  name="lastName"
+                  id="last-name"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                  type="text"
+                />
+              </div>
 
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="age">سن</label><input required id="age" name="age" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]" type="number"></div>
-              
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="traning-expertise-certification">آموزش/تخصص/گواهینامه</label>
-              <select required name="trainingExpertiseCertification[]" multiple id="traning-expertise-certification" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
-                  <option value="IPMA Risk Management Certification">IPMA Risk Management Certification</option>
-                  <option value="OSHA 30">OSHA 30</option>
-                  <option value="Certified Construction Manager">Certified Construction Manager</option>
-                  <option value="PRINCE2 Practitioner">PRINCE2 Practitioner</option>
-                  <option value="Certified Safety Professional">Certified Safety Professional</option>
-                  <option value="FIDIC Certified Contract Manager">FIDIC Certified Contract Manager</option>
-                  <option value="Primavera P6 Professional">Primavera P6 Professional</option>
-                  <option value="DBIA Associate">DBIA Associate</option>
-<option value="LEED Accredited Professional">LEED Accredited Professional</option>
-<option value="ISO 45001 Lead Auditor">ISO 45001 Lead Auditor</option>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="country">کشور</label>
+                <select
+                  required
+                  name="country"
+                  id="country"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                >
+                  <option value="ایران" class="!hover:bg-main-orange">
+                    ایران
+                  </option>
+                  <option value="آمریکا">آمریکا</option>
+                  <option value="آلمان">آلمان</option>
+                  <option value="فرانسه">فرانسه</option>
+                  <option value="کانادا">کانادا</option>
                 </select>
-                    <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
               </div>
-                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="education">تحصیلات</label>
-                  <select required name="education[]" multiple id="education" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
-                      <option value="High School / Diploma">دبیرستان / دیپلم</option>
-                    <option value="Associate Degree">مدرک کاردانی</option>
-                    <option value="Bachelor's Degree">لیسانس</option>
-                    <option value="Master's Degree">فوق لیسانس</option>
-                    <option value="Doctorate / PhD">دکتری</option>
-                    <option value="Postgraduate Certificate / Diploma">گواهی/دیپلم تحصیلات تکمیلی</option>
-                    <option value="Professional Certifications">گواهینامه های حرفه ای</option>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="city">City</label>
+                <select
+                  required
+                  name="city"
+                  id="city"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                ></select>
+              </div>
 
-                  </select>
-                                    <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="age">سن</label
+                ><input
+                  required
+                  id="age"
+                  name="age"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                  type="number"
+                />
+              </div>
+
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="traning-expertise-certification"
+                  >آموزش/تخصص/گواهینامه</label
+                >
+                <select
+                  required
+                  name="trainingExpertiseCertification[]"
+                  multiple
+                  id="traning-expertise-certification"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                >
+                  <option value="IPMA Risk Management Certification">
+                    IPMA Risk Management Certification
+                  </option>
+                  <option value="OSHA 30">OSHA 30</option>
+                  <option value="Certified Construction Manager">
+                    Certified Construction Manager
+                  </option>
+                  <option value="PRINCE2 Practitioner">
+                    PRINCE2 Practitioner
+                  </option>
+                  <option value="Certified Safety Professional">
+                    Certified Safety Professional
+                  </option>
+                  <option value="FIDIC Certified Contract Manager">
+                    FIDIC Certified Contract Manager
+                  </option>
+                  <option value="Primavera P6 Professional">
+                    Primavera P6 Professional
+                  </option>
+                  <option value="DBIA Associate">DBIA Associate</option>
+                  <option value="LEED Accredited Professional">
+                    LEED Accredited Professional
+                  </option>
+                  <option value="ISO 45001 Lead Auditor">
+                    ISO 45001 Lead Auditor
+                  </option>
+                </select>
+              </div>
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="education">تحصیلات</label>
+                <select
+                  required
+                  name="education[]"
+                  multiple
+                  id="education"
+                  class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md"
+                >
+                  <option value="High School / Diploma">
+                    دبیرستان / دیپلم
+                  </option>
+                  <option value="Associate Degree">مدرک کاردانی</option>
+                  <option value="Bachelor's Degree">لیسانس</option>
+                  <option value="Master's Degree">فوق لیسانس</option>
+                  <option value="Doctorate / PhD">دکتری</option>
+                  <option value="Postgraduate Certificate / Diploma">
+                    گواهی/دیپلم تحصیلات تکمیلی
+                  </option>
+                  <option value="Professional Certifications">
+                    گواهینامه های حرفه ای
+                  </option>
+                </select>
+              </div>
+
+              <div
+                class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"
+              >
+                <label for="employeeId">شماره پرسنلی</label
+                ><input
+                  required
+                  id="employeeId"
+                  name="employeeId"
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]"
+                  type="number"
+                />
+              </div>
+              <div
+                class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3"
+              >
+                <label for="">تجربه(های) مدیر اجرایی</label>
+
+                <div class="flex flex-col gap-y-2" id="experience-wrapper">
+                  <input
+                    required
+                    type="text"
+                    name="experience[]"
+                    class="w-full h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none"
+                    placeholder="۳۲ سال سابقه در صنعت"
+                  />
                 </div>
 
+                <button
+                  id="add-experience-btn"
+                  type="button"
+                  class="text-sm text-main-orange self-start mt-1"
+                >
+                  + یک تجربه دیگر اضافه کنید
+                </button>
+              </div>
 
-                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="employeeId">شماره پرسنلی</label><input required id="employeeId" name="employeeId" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]" type="number">
-                                    <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-                </div>
-<div class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3">
-  <label for="">تجربه(های) مدیر اجرایی</label>
+              <hr class="col-span-12 border-orange-500 border" />
 
-  <div class="flex flex-col gap-y-2" id="experience-wrapper">
-    <input required type="text" name="experience[]" 
-           class="w-full h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" 
-           placeholder="۳۲ سال سابقه در صنعت">
-                      <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
+              <div
+                class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"
+              >
+                <label for="biography">بیوگرافی</label
+                ><textarea
+                  required
+                  class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]"
+                  name="biography"
+                  id="biography-add"
+                  placeholder="اطلاعات تکمیلی در مورد مدیر اجرایی ..."
+                ></textarea>
+              </div>
+            </div>
           </div>
+          <!-- * End of information building -->
 
-  <button id="add-experience-btn" type="button" class="text-sm text-main-orange self-start mt-1">
-    + یک تجربه دیگر اضافه کنید
-  </button>
-</div>
-
-
-               <hr class="col-span-12 border-orange-500 border">
-
-
-
-             <div class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"><label for="biography">بیوگرافی</label><textarea required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="biography" id="biography-add" placeholder="اطلاعات تکمیلی در مورد مدیر اجرایی ..."></textarea>
-                                <!-- ! message error  -->
-                    <!-- <p class="field-error hidden"></p> -->
-            </div>
-
-            </div>
-              </div>
-            <!-- * End of information building -->
-
-           <!-- * Images -->
-               <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
-
-
+          <!-- * Images -->
+          <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
             <!-- * Images building -->
             <div class="images-container col-span-12 grid grid-cols-12 mt-10">
               <div class="images col-span-12 h-full">
-                  <p class=" text-body-large mb-2 font-bold">تصویر پروفایل: </p>
-                  <div class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg">
-                    <label for="profile-image" class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400">
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7 md:size-10 text-gray-400">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>
-<span class="text-gray-600 text-body-regular text-center">فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک کنید</span>
-<input id="profile-image" type="file" class="hidden">
+                <p class="text-body-large mb-2 font-bold">تصویر پروفایل:</p>
+                <div
+                  class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg"
+                >
+                  <label
+                    for="profile-image"
+                    class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="2"
+                      stroke="currentColor"
+                      class="size-7 md:size-10 text-gray-400"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
+                      />
+                    </svg>
+                    <span class="text-gray-600 text-body-regular text-center"
+                      >فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک
+                      کنید</span
+                    >
+                    <input id="profile-image" type="file" class="hidden" />
+                  </label>
 
-
-
-                      
-
-                    </label>
-
-<div id="preview" class="flex flex-wrap mt-4 gap-2 justify-center w-full"></div>
-
-                  </div>
+                  <div
+                    id="preview"
+                    class="flex flex-wrap mt-4 gap-2 justify-center w-full"
+                  ></div>
+                </div>
               </div>
-
-
-
-
-
-            </div> 
-            <p id="show-message-fill-building-image" class="text-red-500 hidden col-span-12"></p>
-
-          <button id="add-building-form-btn" class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[70px] block" type="submit">ثبت</button>  
-
-
-
             </div>
-           <!-- * End of images -->
+            <p
+              id="show-message-fill-building-image"
+              class="text-red-500 hidden col-span-12"
+            ></p>
 
-
-            </div>
-
-
-
-          </form>
-          
-    </div>
-  </main>
-  <!-- * End of main content -->
-
-
-
-
-</body>
+            <button
+              id="add-building-form-btn"
+              class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[70px] block"
+              type="submit"
+            >
+              ثبت
+            </button>
+          </div>
+          <!-- * End of images -->
+        </form>
+      </div>
+    </main>
+    <!-- * End of main content -->
+  </body>
 </html>
-
-
-
-
-

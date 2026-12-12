@@ -1,61 +1,95 @@
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/output.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
     <script src="/dist/js/main.bundle.js" defer></script>
     <title><%= pageTitle %></title>
-</head>
-<body class="text-black dark:text-white bg-whtie dark:bg-gray-900  font-sans">
-    
-  <!-- * Header section -->
-  <%- include('../partials/header') %>
-  <!-- * End of header section -->
+  </head>
+  <body class="text-black dark:text-white bg-whtie dark:bg-gray-900 font-sans">
+    <!-- * Header section -->
+    <%- include('../partials/header') %>
+    <!-- * End of header section -->
 
+    <!-- * Hero section -->
+    <%- include('../partials/hero') %>
+    <!-- * End of hero section -->
 
-  <!-- * Hero section -->
-  <%- include('../partials/hero') %>
-  <!-- * End of hero section -->
+    <!-- * Projects section -->
+    <section class="projects-section relative z-30 -mt-[170px]">
+      <div class="container mx-auto px-10">
+        <div class="grid grid-cols-12 gap-x-6 gap-y-6">
+          <!-- * Form side -->
+          <div
+            class="order-1 filters-container col-span-12 lg:col-span-4 lg:order-1 h-full"
+          >
+            <form
+              action=""
+              class="bg-gray-200 dark:bg-gray-800 rounded-md w-full px-4 py-10 lg:max-w-[400px] ms-auto"
+            >
+              <div
+                class="form-container w-full grid grid-cols-12 lg:flex lg:flex-col justify-center divide-main-orange gap-x-2 gap-y-10"
+              >
+                <!-- * Search -->
+                <div
+                  class="search col-span-12 flex h-full items-end max-w-[368px] mx-auto md:mx-0 md:col-span-6 lg:h-full"
+                >
+                  <input
+                    type="search"
+                    name=""
+                    id=""
+                    placeholder="کلمه مورد نظر را جستجو کنید ..."
+                    class="w-full h-[40px] outline-none px-4 dark:text-white caret-main-orange bg-white text-black dark:bg-gray-700 rounded-r-md"
+                  />
+                  <button
+                    class="search-btn px-4 py-2 bg-main-orange h-fit hover:bg-hover-orange duration-200 text-white rounded-l-md"
+                  >
+                    جستجو
+                  </button>
+                </div>
+                <hr class="hidden lg:block" />
+                <div
+                  class="country category row-span-1 lg:h-full flex-col gap-y-2 justify-center hidden md:flex md:col-span-6"
+                >
+                  <label
+                    for="country"
+                    class="text-main-orange text-body-small font-medium"
+                    >کشور</label
+                  >
+                  <select
+                    name=""
+                    id="country"
+                    class="w-full h-10 text-center outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700"
+                  >
+                    <option value="ایران">ایران</option>
+                    <option value="کانادا">کانادا</option>
+                    <option value="آلمان">آلمان</option>
+                    <option value="ترکیه">ترکیه</option>
+                    <option value="آمریکا">آمریکا</option>
+                    <option value="فرانسه">فرانسه</option>
+                    <option value="ارمنستان">ارمنستان</option>
+                  </select>
+                </div>
+                <hr class="hidden lg:block" />
 
-        <!-- * Projects section -->
-        <section class="projects-section relative z-30 -mt-[170px]">
-          <div class="container mx-auto px-10">
-            <div class="grid grid-cols-12 gap-x-6 gap-y-6 ">
-              <!-- * Form side -->
-                <div class="order-1 filters-container col-span-12 lg:col-span-4 lg:order-1 h-full">
-                <form action="" class="bg-gray-200 dark:bg-gray-800 rounded-md w-full px-4 py-10 lg:max-w-[400px] ms-auto">
-                  <div class="form-container w-full grid grid-cols-12  lg:flex lg:flex-col justify-center divide-main-orange gap-x-2 gap-y-10">
-                    <!-- * Search -->
-                    <div class="search col-span-12 flex h-full items-end max-w-[368px] mx-auto md:mx-0 md:col-span-6 lg:h-full">
-                    <input type="search" name="" id="" placeholder="کلمه مورد نظر را جستجو کنید ..." class="w-full h-[40px] outline-none px-4 dark:text-white caret-main-orange bg-white text-black dark:bg-gray-700 rounded-r-md">
-                    <button class="search-btn px-4 py-2 bg-main-orange h-fit hover:bg-hover-orange duration-200 text-white rounded-l-md">جستجو</button>
-                  </div>
-                  <hr class="hidden lg:block">
-                  <div class="country category row-span-1 lg:h-full flex-col gap-y-2 justify-center hidden md:flex md:col-span-6">
-                        <label for="country" class="text-main-orange text-body-small font-medium">کشور</label>
-                        <select name="" id="country" class="w-full h-10 text-center outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700">
-                          <option value="ایران">ایران</option>
-                          <option value="کانادا">کانادا</option>
-                          <option value="آلمان">آلمان</option>
-                          <option value="ترکیه">ترکیه</option>
-                          <option value="آمریکا">آمریکا</option>
-                          <option value="فرانسه">فرانسه</option>
-                          <option value="ارمنستان">ارمنستان</option>
-                        </select>
-                    </div>
-                    <hr class="hidden lg:block">
+                <!-- * Location -->
 
-
-                  <!-- * Location -->
-
-                  <!-- * Category input -->
-                  <div class="category flex-col row-span-1 lg:h-full gap-y-2 justify-center hidden md:flex md:col-span-6">
-                     <label for="category" class="text-main-orange text-body-small font-medium">دسته بندی</label>
-                      <select name="category" id="" class="w-full h-10 text-center  outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700">
-                                            <option value="public sector">بخش عمومی</option>
+                <!-- * Category input -->
+                <div
+                  class="category flex-col row-span-1 lg:h-full gap-y-2 justify-center hidden md:flex md:col-span-6"
+                >
+                  <label
+                    for="category"
+                    class="text-main-orange text-body-small font-medium"
+                    >دسته بندی</label
+                  >
+                  <select
+                    name="category"
+                    id=""
+                    class="w-full h-10 text-center outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700"
+                  >
+                    <option value="public sector">بخش عمومی</option>
                     <option value="education">آموزش و پرورش</option>
                     <option value="industrial">صنعتی</option>
                     <option value="healthcare">بهداشتی</option>
@@ -64,123 +98,141 @@
                     <option value="office">اداری</option>
                     <option value="civic">مدنی</option>
                     <option value="hospitality">ضیافتی</option>
-                                        <option value="mixed-use">استفاده مختلط</option>
+                    <option value="mixed-use">استفاده مختلط</option>
 
                     <option value="retail">خرده فروشی</option>
-                    </select>
-                  </div>
-                  <hr class="hidden lg:block">
-                  <!-- * End date select -->
-                    <div class="end-date category row-span-1 lg:h-full flex-col gap-y-2 justify-center hidden md:flex md:col-span-6">
-                      <label for="end-date" class="text-main-orange text-body-small font-medium">سال تکمیل</label>
-                       <select name="endDate" id="end-date" class="w-full h-10 text-center  outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700">
-                      <option value="2000">2000</option>
-                      <option value="2001">2001</option>
-                      <option value="2002">2002</option>
-                      <option value="2003">2003</option>
-                      <option value="2004">2004</option>
-                      <option value="2005">2005</option>
-                      <option value="2006">2006</option>
-                      <option value="2007">2007</option>
-                      <option value="2008">2008</option>
-                      <option value="2009">2009</option>
-                      <option value="2010">2010</option>
-                      <option value="2011">2011</option>
-                      <option value="2012">2012</option>
-                      <option value="2013">2013</option>
-                      <option value="2014">2014</option>
-                      <option value="2015">2015</option>
-                      <option value="2016">2016</option>
-                      <option value="2017">2017</option>
-                      <option value="2018">2018</option>
-                      <option value="2019">2019</option>
-                      <option value="2020">2020</option>
-                      <option value="2021">2021</option>
-                      <option value="2022">2022</option>
-                      <option value="2023">2023</option>
-                      <option value="2024">2024</option>
-                      <option value="2025">2025</option>
-                      <option value="2026">2026</option>
-                    </select>
-                    </div>
-                   
-                  
+                  </select>
+                </div>
+                <hr class="hidden lg:block" />
+                <!-- * End date select -->
+                <div
+                  class="end-date category row-span-1 lg:h-full flex-col gap-y-2 justify-center hidden md:flex md:col-span-6"
+                >
+                  <label
+                    for="end-date"
+                    class="text-main-orange text-body-small font-medium"
+                    >سال تکمیل</label
+                  >
+                  <select
+                    name="endDate"
+                    id="end-date"
+                    class="w-full h-10 text-center outline-none cursor-pointer rounded-md text-black dark:text-white bg-white dark:bg-gray-700"
+                  >
+                    <option value="2000">2000</option>
+                    <option value="2001">2001</option>
+                    <option value="2002">2002</option>
+                    <option value="2003">2003</option>
+                    <option value="2004">2004</option>
+                    <option value="2005">2005</option>
+                    <option value="2006">2006</option>
+                    <option value="2007">2007</option>
+                    <option value="2008">2008</option>
+                    <option value="2009">2009</option>
+                    <option value="2010">2010</option>
+                    <option value="2011">2011</option>
+                    <option value="2012">2012</option>
+                    <option value="2013">2013</option>
+                    <option value="2014">2014</option>
+                    <option value="2015">2015</option>
+                    <option value="2016">2016</option>
+                    <option value="2017">2017</option>
+                    <option value="2018">2018</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                  </select>
+                </div>
 
-
-                  <!-- * Footage range -->
-                  </div>
-                  
-                </form>
+                <!-- * Footage range -->
               </div>
-
-
-              <div class="order-2 projects-container grid grid-cols-12 col-span-12 lg:col-span-8 lg:order-1 gap-4">
-
-
-                    <% buildings.forEach(building => { %>
-                    <% let buildingPosterPath = building.images[0].src %>   
-                    <% console.log("main test building path" , buildingPosterPath); %>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-4   ">
-                       
-                    <a style="background-image: url('<%= buildingPosterPath %>');" href="/buildings/<%= building._id %>" class=" building-item rounded-lg bg-cover  bg-center block border-b-4 border-main-orange h-[300px]">
-
-
-                            
-                     <div class="project-item relative group w-full h-full overflow-hidden rounded-lg  ">
-        <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-        <div class="absolute inset-0 flex flex-col gap-y-1 justify-end text-right text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
-          <h3 class="text-ui-tiny font-bold border-r-2 border-main-orange border-solid px-1">
-            <%= building.client %>
-          </h3>
-          <h2 class="text-sub-small  font-bold mt-1  line-clamp-2">
-            <%= building.title %>
-          </h2>
-          <div class="footer-card flex justify-between items-center gap-x-1">
-            <p class="text-sm mt-1 font-semibold  line-clamp-2 pe-1">
-              <%= building.summary %>
-            </p>
-
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="3"
-              stroke="currentColor"
-              class="min-w-[30px] max-w-[35px] max-h-[30px] text-main-orange"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-              />
-            </svg>
+            </form>
           </div>
-        </div>
-      </div>
 
-                    </a>
+          <div
+            class="order-2 projects-container grid grid-cols-12 col-span-12 lg:col-span-8 lg:order-1 gap-4"
+          >
+            <% buildings.forEach(building => { %>
+            <% let buildingPosterPath = building.images[0].src %>
+            <% console.log("main test building path" , buildingPosterPath); %>
+            <div class="col-span-12 sm:col-span-6 xl:col-span-4">
+              <a
+                style="background-image: url('<%= buildingPosterPath %>');"
+                href="/buildings/<%= building._id %>"
+                class="building-item rounded-lg bg-cover bg-center block border-b-4 border-main-orange h-[300px]"
+              >
+                <div
+                  class="project-item relative group w-full h-full overflow-hidden rounded-lg"
+                >
+                  <div
+                    class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  ></div>
 
+                  <div
+                    class="absolute inset-0 flex flex-col gap-y-1 justify-end text-right text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4"
+                  >
+                    <h3
+                      class="text-ui-tiny font-bold border-r-2 border-main-orange border-solid px-1"
+                    >
+                      <%= building.client %>
+                    </h3>
+                    <h2 class="text-sub-small font-bold mt-1 line-clamp-2">
+                      <%= building.title %>
+                    </h2>
+                    <div
+                      class="footer-card flex justify-between items-center gap-x-1"
+                    >
+                      <p class="text-sm mt-1 font-semibold line-clamp-2 pe-1">
+                        <%= building.summary %>
+                      </p>
+
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="3"
+                        stroke="currentColor"
+                        class="min-w-[30px] max-w-[35px] max-h-[30px] text-main-orange"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                        />
+                      </svg>
                     </div>
-                    <% }) %>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <% }) %>
 
-                        <!-- * Load more link -->
+            <!-- * Load more link -->
             <div class="load-more text-center col-span-9 mt-[60px]">
-            <!-- <a href="" class="load-more-link"> -->
-              <button class="load-more-btn uppercase text-white font-medium text-body-small px-[15px] py-[10px] rounded-md bg-main-orange hover:bg-hover-orange">مشاهده بیشتر</button>
-            <!-- </a> -->
+              <!-- <a href="" class="load-more-link"> -->
+              <button
+                class="load-more-btn uppercase text-white font-medium text-body-small px-[15px] py-[10px] rounded-md bg-main-orange hover:bg-hover-orange"
+              >
+                مشاهده بیشتر
+              </button>
+              <!-- </a> -->
+            </div>
+            <!-- End of load-more -->
           </div>
-          </div>
-        </section>
-        <!-- * End of projects section -->
-
-
+          <!-- End of projects-container -->
+        </div>
+        <!-- End of grid -->
+      </div>
+      <!-- End of container -->
+    </section>
+    <!-- * End of projects section -->
 
     <!-- * Footer -->
-        <%- include('../partials/footer') %>
+    <%- include('../partials/footer') %>
     <!-- * End of footer -->
-
-
-</body>
+  </body>
 </html>
-

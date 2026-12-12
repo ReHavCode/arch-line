@@ -1,22 +1,16 @@
-
 const bioElement = document.getElementById("biography-main");
 
-// * Typed 
+// * Typed
 import Typed from "typed.js";
 
+if (bioElement) {
+  const text = bioElement.dataset.bio;
 
-if(bioElement){
-    const text = bioElement.dataset.bio;
-
-    new Typed(bioElement, {
+  new Typed(bioElement, {
     strings: [text],
-    typeSpeed:  1,
+    typeSpeed: 1,
     backSpeed: 0,
     loop: false,
     showCursor: false,
   });
-
 }
-
-
-

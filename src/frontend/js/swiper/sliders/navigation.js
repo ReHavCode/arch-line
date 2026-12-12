@@ -7,5 +7,3 @@ new Swiper(".navigationSwiper", {
     prevEl: ".swiper-button-prev",
   },
 });
-
-
