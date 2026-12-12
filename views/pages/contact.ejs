@@ -1,0 +1,421 @@
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
+    <script src="dist/js/main.bundle.js" defer></script>
+    <title><%= pageTitle %></title>
+  </head>
+  <body class="font-sans bg-white dark:bg-gray-900">
+    <!-- * Header -->
+    <%- include('../partials/header') %>
+    <!-- * End of header -->
+
+    <!-- * Hero section -->
+    <%- include('../partials/hero') %>
+    <!-- * End Hero section -->
+
+    <!-- * Contact us section -->
+    <section class="contact-us-section relative z-10 -mt-[150px]">
+      <div
+        class="container mx-auto px-10 flex flex-col gap-y-10 bg-gray-100 dark:bg-gray-800 rounded-xl py-10"
+      >
+        <div class="title text-center">
+          <h2
+            class="title-heading text-heading-medium font-bold text-main-orange"
+          >
+            تماس با ما
+          </h2>
+          <span
+            class="bg-gradient-to-r from-main-orange rounded-md [--webkit-text-stroke:2px_black] w-[200px] mx-auto block h-2"
+          ></span>
+        </div>
+        <div
+          class="contact-us-container grid grid-cols-12 gap-y-10 lg:gap-x-7 xl:gap-x-16"
+        >
+          <!-- * Image -->
+          <div class="image-container col-span-12 lg:col-span-6 relative">
+            <img
+              class="object-cover object-center rounded-lg h-full"
+              src="images/defaults/contact-8.webp"
+              alt=""
+            />
+          </div>
+          <div
+            class="content-container col-span-12 lg:col-span-6 flex flex-col gap-y-4"
+          >
+            <h3 class="text-sub-medium font-medium text-black dark:text-white">
+              خوشحالم که به شما کمک می‌کنم!
+            </h3>
+            <p class="text-gray-800 text-body-regular dark:text-gray-200">
+              آرچ‌لاین یک شرکت ساختمانی و معماری است که بر ارائه پروژه‌های
+              کاربردی و با اجرای خوب تمرکز دارد. ما از نزدیک با مشتریان خود
+              همکاری می‌کنیم تا برنامه‌ریزی شفاف، ساخت‌وساز باکیفیت و نتایج قابل
+              اعتمادی را از طراحی اولیه تا تکمیل نهایی ارائه دهیم.
+            </p>
+            <hr class="2xl:mt-[10px] border-main-orange" />
+            <div
+              class="boxs-container grid grid-cols-12 gap-4 2xl:gap-9 2xl:mt-auto"
+            >
+              <div
+                class="dark:bg-gray-700 bg-white col-span-12 md:col-span-6 p-7 flex flex-col gap-y-4 items-center rounded-lg"
+              >
+                <div class="icon p-2 border-gray-200 border rounded-full">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                    class="size-6 text-main-orange"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
+                  </svg>
+                </div>
+                <h4
+                  class="text-body-regular font-semibold text-gray-800 dark:text-gray-100"
+                >
+                  ساعات اداری
+                </h4>
+                <div class="text">
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    دوشنبه تا جمعه
+                  </p>
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    8:00 الی 17:00
+                  </p>
+                </div>
+              </div>
+              <div
+                class="dark:bg-gray-700 bg-white col-span-12 md:col-span-6 p-7 flex flex-col gap-y-4 items-center rounded-lg"
+              >
+                <div class="icon p-2 border-gray-200 border rounded-full">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                    class="size-6 text-main-orange"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                    />
+                  </svg>
+                </div>
+                <h4
+                  class="text-body-regular font-semibold text-gray-800 dark:text-gray-100"
+                >
+                  آدرس ما
+                </h4>
+                <div class="text">
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    میدان ونک، خیابان ولیعصر، پلاک ۲۴
+                  </p>
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    تهران، ایران
+                  </p>
+                </div>
+              </div>
+              <div
+                class="dark:bg-gray-700 bg-white col-span-12 md:col-span-6 p-7 flex flex-col gap-y-4 items-center rounded-lg"
+              >
+                <div class="icon p-2 border-gray-200 border rounded-full">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                    class="size-6 text-main-orange"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"
+                    />
+                  </svg>
+                </div>
+                <h4
+                  class="text-body-regular font-semibold text-gray-800 dark:text-gray-100"
+                >
+                  دفتر دوم
+                </h4>
+                <div class="text">
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    میدان آزادی، خیابان ولیعصر، پلاک 14
+                  </p>
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    تهران، ایران
+                  </p>
+                </div>
+              </div>
+              <div
+                class="dark:bg-gray-700 bg-white col-span-12 md:col-span-6 p-7 flex flex-col gap-y-4 items-center rounded-lg"
+              >
+                <div class="icon p-2 border-gray-200 border rounded-full">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                    class="size-6 text-main-orange"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
+                    />
+                  </svg>
+                </div>
+                <h4
+                  class="text-body-regular font-semibold text-gray-800 dark:text-gray-100"
+                >
+                  تماس بگیرید
+                </h4>
+                <div class="text">
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    98-21-8899-1234+
+                  </p>
+                  <p
+                    class="text-center text-gray-600 font-normal dark:text-gray-200"
+                  >
+                    98-21-8833-5678+
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- * End of contact us section -->
+
+    <!-- * How we can help section -->
+    <section class="how-help mt-[60px]">
+      <div class="container mx-auto px-10">
+        <!-- * Title -->
+        <div class="title flex flex-col gap-y-2 items-center mb-[30px]">
+          <h2 class="title text-heading-medium font-bold text-main-orange">
+            چگونه می‌توانیم کمک کنیم؟
+          </h2>
+          <p
+            class="decription text-gray-800 text-body-regular dark:text-gray-200"
+          >
+            سوالی دارید یا به کمک نیاز دارید؟ با ما تماس بگیرید تا با هم راه حلی
+            پیدا کنیم!
+          </p>
+        </div>
+        <!-- * End of title -->
+        <!-- * Form container -->
+        <div
+          class="form-section grid grid-cols-12 lg:gap-x-10 gap-y-10 md:p-10"
+        >
+          <!-- * Cart container -->
+          <div
+            class="contact-information-card flex flex-col gap-y-10 col-span-12 lg:col-span-4 h-fit dark:bg-gray-800 bg-gray-100 px-6 py-8 rounded-lg"
+          >
+            <div class="title flex flex-col gap-y-4">
+              <h2 class="text-sub-medium font-medium text-main-orange">
+                اطلاعات تماس
+              </h2>
+              <p class="text-body-regular text-gray-500 text-start">
+                فضاهای رویایی خود را با آرچ لاین (Archline) بسازید - ارائه خدمات
+                ساختمانی و معماری با کیفیت بالا متناسب با دیدگاه شما.
+              </p>
+            </div>
+            <div class="icons-container flex flex-col gap-y-4">
+              <div
+                class="flex flex-col gap-y-2 sm:flex-row sm:items-center gap-x-1 sm:gap-x-4"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="2"
+                  stroke="currentColor"
+                  class="size-5 sm:size-6 dark:text-white text-main-orange"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
+                  />
+                </svg>
+
+                <span
+                  class="dark:text-white font-medium text-body-small text-black"
+                  >98-21-8899-1234+</span
+                >
+              </div>
+              <div
+                class="flex flex-col gap-y-2 sm:flex-row sm:items-center gap-x-1 sm:gap-x-4"
+              >
+                <svg
+                  class="dark:text-white size-5 sm:size-6 text-main-orange"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 640 640"
+                >
+                  <!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                  <path
+                    fill="currentColor"
+                    d="M125.4 128C91.5 128 64 155.5 64 189.4C64 190.3 64 191.1 64.1 192L64 192L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 192L575.9 192C575.9 191.1 576 190.3 576 189.4C576 155.5 548.5 128 514.6 128L125.4 128zM528 256.3L528 448C528 456.8 520.8 464 512 464L128 464C119.2 464 112 456.8 112 448L112 256.3L266.8 373.7C298.2 397.6 341.7 397.6 373.2 373.7L528 256.3zM112 189.4C112 182 118 176 125.4 176L514.6 176C522 176 528 182 528 189.4C528 193.6 526 197.6 522.7 200.1L344.2 335.5C329.9 346.3 310.1 346.3 295.8 335.5L117.3 200.1C114 197.6 112 193.6 112 189.4z"
+                  />
+                </svg>
+                <span
+                  class="dark:text-white font-medium text-body-small text-black"
+                  >r.heihavand2002@gmail.com</span
+                >
+              </div>
+              <div
+                class="flex flex-col gap-y-2 sm:flex-row sm:items-center gap-x-1 sm:gap-x-4"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-5 sm:size-6 dark:text-white text-main-orange"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                  />
+                </svg>
+
+                <span
+                  class="dark:text-white font-medium text-body-small text-black"
+                  >تهران، میدان ونک، خیابان ولیعصر، پلاک 24</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- * End of cart container -->
+          <!-- * Form container -->
+          <form
+            action=""
+            class="col-span-12 lg:col-span-8 border-s-2 border-main-orange ps-4 lg:ps-0"
+          >
+            <div
+              class="form-container grid grid-cols-12 lg:px-6 px-0 md:gap-x-7 gap-y-4"
+            >
+              <div
+                class="col-span-12 md:col-span-6 lg:col-span-12 xl:col-span-6 flex flex-col justify-center gap-y-2"
+              >
+                <label for="name" class="text-black dark:text-white"
+                  >Your Name</label
+                ><input
+                  class="bg-gray-100 dark:bg-gray-800 rounded-md caret-main-orange px-4 py-2 outline-main-orange placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-main-orange text-black dark:text-white"
+                  id="name"
+                  name="name"
+                  placeholder="Reza"
+                  type="text"
+                />
+              </div>
+              <div
+                class="col-span-12 md:col-span-6 lg:col-span-12 xl:col-span-6 flex flex-col justify-center gap-y-2"
+              >
+                <label for="email" class="text-black dark:text-white"
+                  >Your Email</label
+                ><input
+                  class="bg-gray-100 dark:bg-gray-800 rounded-md caret-main-orange px-4 py-2 outline-main-orange placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-main-orange text-black dark:text-white"
+                  id="email"
+                  name="email"
+                  placeholder="r.heihavand2002@gmail.com"
+                  type="email"
+                />
+              </div>
+              <div
+                class="col-span-12 md:col-span-6 lg:col-span-12 xl:col-span-6 flex flex-col justify-center gap-y-1"
+              >
+                <label for="subject" class="text-black dark:text-white"
+                  >Your Subject</label
+                ><input
+                  class="bg-gray-100 dark:bg-gray-800 rounded-md caret-main-orange px-4 py-2 outline-main-orange placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-main-orange text-black dark:text-white"
+                  id="subject"
+                  name="subject"
+                  placeholder="New office building construction"
+                  type="text"
+                />
+              </div>
+              <div
+                class="col-span-12 md:col-span-6 lg:col-span-12 xl:col-span-6 flex flex-col justify-center gap-y-2"
+              >
+                <label for="name" class="text-black dark:text-white"
+                  >Your Phone</label
+                ><input
+                  class="bg-gray-100 dark:bg-gray-800 rounded-md caret-main-orange px-4 py-2 outline-main-orange placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-main-orange text-black dark:text-white"
+                  id="phone"
+                  name="phone"
+                  placeholder="09124712211"
+                  type="number"
+                />
+              </div>
+              <div
+                class="col-span-12 sm:col-span-12 flex flex-col justify-center gap-y-2"
+              >
+                <label for="message" class="text-black dark:text-white"
+                  >Message</label
+                ><textarea
+                  class="bg-gray-100 dark:bg-gray-800 rounded-md caret-main-orange px-4 py-2 md:w-1/2 outline-main-orange min-h-[130px] placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-main-orange text-black dark:text-white"
+                  id="message"
+                  name="message"
+                  placeholder="Type here..."
+                  type="text"
+                ></textarea>
+              </div>
+              <div
+                class="col-span-6 cursor-pointer intro-link mt-6 hover:scale-105 w-fit text-gray-900 hover:text-gray-100 bg-main-orange hover:bg-hover-orange rounded-[3px] font-bold uppercase transition-all duration-500 -mt[100px]"
+              >
+                <button class="px-[17px] py-[13px] block">Send Messag</button>
+              </div>
+            </div>
+          </form>
+          <!-- * End form container -->
+        </div>
+        <!-- * End of form container -->
+      </div>
+    </section>
+    <!-- * End how we can help section -->
+
+    <!-- * Footer -->
+
+    <%- include('../partials/footer.ejs') %>
+
+    <!-- * End of footer -->
+  </body>
+</html>

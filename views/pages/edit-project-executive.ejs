@@ -1,0 +1,228 @@
+
+
+
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+    <script src="/dist/js/main.bundle.js" defer></script>
+
+    <title><%= pageTitle %></title>
+</head>
+<body data-country="<%= projectExecutive.country%>" data-city="<%= projectExecutive.city %>" data-project-executive-id="<%= projectExecutive._id %>" class=" font-sans">
+    
+                  <%
+  const certifications = [
+    'OSHA 30',
+    'Certified Construction Manager',
+    'PRINCE2 Practitioner',
+    'Certified Safety Professional',
+    'FIDIC Certified Contract Manager',
+    'Primavera P6 Professional',
+    'DBIA Associate',
+    'LEED Accredited Professional',
+    'ISO 45001 Lead Auditor'
+  ];
+
+    const educationLevels = [
+    'دبیرستان / دیپلم',
+    'مدرک کاردانی',
+    "لیسانس",
+    "فوق لیسانس",
+    'دکتری',
+    'گواهی/دیپلم تحصیلات تکمیلی',
+    'گواهینامه های حرفه ای'
+  ];
+%>
+
+    <!-- * Sidebar -->
+      <%- include('../partials/sidebar') %>
+    <!-- * End of sidebar -->
+
+    
+    <!-- * Main content -->
+  <main class="flex-1 mr-0 md:mr-64  mt-[50px] md:mt-0">
+    <div class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4">
+        <h1 class="text-heading-medium font-bold mb-4 text-center text-main-orange">ویرایش اطلاعات مدیر اجرایی !</h1>
+        <form id="project-executive-details-form">
+            <!-- * Information building -->
+              <div>
+                <p class="text-body-large mb-2 font-bold">اطلاعات مدیر اجرایی: </p>
+            <div class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start">
+
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="first-name">نام</label>
+                  <input value="<%= projectExecutive.firstName  %>" required class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" name="firstName" id="first-name" type="text"></div>
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="last-name">نام خانوادگی</label>
+                  <input value="<%= projectExecutive.lastName %>" required name="lastName" id="last-name" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="text"></div>
+                
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="country">کشور</label>
+                  <select required name="country" id="country" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
+                    <option value="ایران" class="!hover:bg-main-orange" <%= projectExecutive.country === "ایران" ? "selected" : "" %> >ایران</option>
+                    <option value="آمریکا" <%= projectExecutive.country === "آمریکا" ? "selected" : "" %> >آمریکا</option>
+                    <option value="آلمان" <%= projectExecutive.country === "آلمان" ? "selected" : "" %> >آلمان</option> 
+                    <option value="فرانسه" <%= projectExecutive.country === "فرانسه" ? "selected" : "" %> >فرانسه</option>
+                    <option value="کانادا" <%= projectExecutive.country === "کانادا" ? "selected" : "" %> >کانادا</option>  
+                  </select>
+                </div>
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="city">شهر</label>
+                  <select required name="city" id="city" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
+                  </select>
+                </div>
+
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="age">سن</label><input value="<%= projectExecutive.age ? projectExecutive.age : '' %>" required id="age" name="age" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]" type="number"></div>
+              
+                
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="traning-expertise-certification">آموزش/تخصص/گواهینامه</label>
+              
+              
+                  <select required name="trainingExpertiseCertification[]" multiple id="traning-expertise-certification" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
+
+ <% const selectedCertifications = projectExecutive.trainingExpertiseCertification || []; %>
+
+  
+                    <% certifications.forEach(cert => { %>
+                      <option value="<%= cert %>" <%= selectedCertifications.includes(cert) ? 'selected' : '' %>><%= cert %></option>
+                    <% }) %>
+
+                </select></div>
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="education">تحصیلات</label>
+                  <select required name="education[]" multiple id="education" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
+                      
+                    <% selectedEducations = projectExecutive.education || []%>
+
+                    <% educationLevels.forEach(eduLevel => { %>
+                      <option value="<%= eduLevel %>" <%= selectedEducations.includes(eduLevel) ? 'selected' : '' %> ><%= eduLevel %></option>
+                    <% }) %>
+                    
+               
+
+                  </select></div>
+
+<div class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3">
+  <label for="">تجربه(های) مدیر اجرایی</label>
+
+  <div class="flex flex-col gap-y-2" id="experience-wrapper">
+
+    <% if(projectExecutive.experience && projectExecutive.experience.length) { %>
+      <% projectExecutive.experience.forEach(exp => { %>
+        <% if(projectExecutive.experience.indexOf(exp) === 0){ %>
+                      <input value="<%= exp %>" required type="text" name="experience[]" 
+           class="experience-input w-full h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" 
+           placeholder="32 years in the industry">
+
+        <% }else{ %>
+          <div class="relative exp-container">
+            <input name="experience[]" required value="<%= exp %>" type="text" class="experience-input w-full h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none">
+            <button type="button" class="delete-1">x</button>
+          </div>
+        <% } %>
+      <% }) %>
+    <% }else { %>
+        <input required type="text" name="experience[]" 
+           class="experience-input w-full h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" 
+           placeholder="32 years in the industry">
+    <% } %>
+
+  </div>
+
+  <button id="add-experience-btn" type="button" class="text-sm text-main-orange self-start mt-1">
+    + تجربه دیگری را اضافه کنید
+  </button>
+</div>
+
+
+               <hr class="col-span-12 border-orange-500 border">
+
+
+
+             <div class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"><label for="biography">بیوگرافی</label><textarea  required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="biography" id="biography" placeholder="Additional information about the project ..."><%= projectExecutive.biography ? projectExecutive.biography  : '' %></textarea></div>
+
+            </div>
+              </div>
+            <!-- * End of information building -->
+
+                      <button  id="edit-image-form" class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[130px] block" type="submit">ویرایش اطلاعات</button>  
+
+          </form>
+
+          <hr class="mt-10">
+
+          <!-- * Image form -->
+          <form id="edit-avatar-form" action="">
+
+                       <!-- * Images -->
+            <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
+
+
+            <!-- * Images building -->
+            <div class="images-container col-span-12 grid grid-cols-12 mt-10">
+              <div class="images col-span-12 h-full">
+                  <p class=" text-body-large mb-2 font-bold">تصویر پروفایل: </p>
+                  <div class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg">
+                    <label for="profile-image" class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7 md:size-10 text-gray-400">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>
+<span class="text-gray-600 text-body-regular text-center">فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک کنید</span>
+
+
+<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! question ??????? for edit image -->
+<input id="profile-image" type="file" class="hidden file-upload" name="projectExecutiveAvatar">
+           
+
+                    </label>
+
+<div id="preview" class="flex flex-wrap mt-4 gap-2 justify-center w-full">
+
+  <div class="relative inline-block m-2">
+    <% let avatarPath = projectExecutive.profileImage ?  projectExecutive.profileImage.src : '/images/defaults/avatar.png' %>
+    <img  class="aspect-square object-cover rounded-md border border-gray-300 size-[250px]" src="<%= avatarPath %>" alt="profile-image-project-executive">
+    <button type="button" class="delete-image-btn absolute top-0 right-0 bg-red-500 text-white w-7 h-7 hover:bg-red-700 duration-200 flex items-center justify-center text-xl">x</button>
+  </div>
+
+</div>
+                  </div>
+              </div>
+
+
+
+
+
+            </div> 
+            <p id="show-message-fill-building-image" class="text-red-500 hidden col-span-12"></p>
+
+            
+          <button class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[130px] block" type="submit">ویرایش آواتار</button>  
+
+
+
+            </div>
+           <!-- * End of Images -->
+
+
+          </form>
+          <!-- * End of image form -->
+          
+    </div>
+  </main>
+  <!-- * End of main content -->
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,26 @@
+
+
+    <!-- * Sidebar -->
+    <div id="sidebar" class="w-64 bg-gray-800 inset-y-0 right-0 text-white fixed px-4 py-7 transform translate-x-full md:translate-x-0 duration-300 transition-transform space-y-7 z-40">
+        <h2 class="text-2xl font-bold text-center">پنل مدیریت</h2>
+        <nav class="mt-10">
+            <a href="/buildings" class="sidbar-link px-4 py-2.5 rounded duration-200 hover:bg-gray-500 block">لیست پروژه ها</a>
+            <a href="/dashboard/buildings/add" class="sidbar-link px-4 py-2.5 rounded duration-200 hover:bg-gray-500 block">ایجاد پروژه جدید</a>
+            <a href="/dashboard/project-executives/add" class="sidbar-link px-4 py-2.5 rounded duration-200 hover:bg-gray-500 block">ثبت نام مدیر اجرایی</a>
+            <% if(user && user.role === "superadmin") { %>
+                <a href="/dashboard/admins" class="sidbar-link px-4 py-2.5 rounded duration-200 hover:bg-gray-500 block">لیست مدیران</a>
+            <% } %>
+        </nav>
+    </div>
+    <!-- * End of sidebar -->
+
+
+    <!-- * Mobile menu button -->
+    <div class="md:hidden fixed z-50 right-4 top-4">
+        <button id="sidebar-btn" class="rounded text-gray-800 bg-white p-2 shadow">☰</button>
+    </div>
+    <!-- * End of Mobile menu button -->
+
+
+
+

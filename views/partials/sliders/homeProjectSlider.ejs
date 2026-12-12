@@ -1,0 +1,48 @@
+
+
+<div class="swiper projectSwiper mt-[15px] !h-fit !p-10">
+  <div class="swiper-wrapper">
+    <% slides.forEach(slide) => { %>
+       <div class="swiper-slide rounded-lg bg-cover bg-center bg-[url(../public/images/slider/1040_N90_large-1600px-flipped.jpg)] cursor-pointer">
+      <div class="project-item relative group w-full h-full overflow-hidden rounded-lg">
+        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        <div class="absolute inset-0 flex flex-col gap-y-1 justify-end text-left text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+          <h3 class="text-lg font-bold border-l-2 border-main-orange border-solid px-1">
+            Jay Paul Company //! address
+          </h3>
+          <h2 class="text-sub-large leading-[1] font-bold mt-2">
+            Springdale Green Campus // title
+          </h2>
+          <div class="footer-card flex justify-between items-center gap-x-3">
+            <p class="text-sm mt-1 font-semibold">
+              872,500 SF of Class A Office encompassing two 6-story buildings //  info
+            </p>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-10 text-main-orange"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m8.25 4.5 7.5 7.5-7.5 7.5"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+
+  <div class="btn-swiper-container flex flex-row items-center justify-center !gap-4 mt-[70px]">
+    <div class="swiper-button-prev !w-[30px] rounded-full !static !h-[30px] font-extrabold hover:!text-main-orange"></div>
+    <div class="swiper-pagination !w-fit hover:!text-main-orange !text-gray-800 !static"></div>
+    <div class="swiper-button-next !w-[30px] rounded-full !static !h-[30px] font-extrabold hover:!text-main-orange"></div>
+  </div>
+</div>;

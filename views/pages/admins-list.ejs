@@ -1,0 +1,71 @@
+
+
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+    <script src="/dist/js/main.bundle.js" defer></script>
+
+    <title><%= pageTitle %></title>
+</head>
+<body class=" font-sans dark:bg-gray-900">
+    
+
+
+    <!-- * Sidebar -->
+      <%- include('../partials/sidebar') %>
+    <!-- * End of sidebar -->
+
+    
+    
+    <!-- * Mobile menu button -->
+    <div class="md:hidden fixed z-50 left-4 top-4">
+        <button id="sidebar-btn" class="rounded text-gray-800 bg-white p-2 shadow">☰</button>
+    </div>
+    <!-- * End of Mobile menu button -->
+
+    <!-- * Main content -->
+<main class="flex-1 mr-0 md:mr-64 mt-[50px] md:mt-0 px-6 py-6">
+  <!-- <div class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4"> -->
+    <h1 class="text-2xl font-bold text-main-orange mb-6 text-center md:text-right">لیست ادمین ها</h1>
+
+  <div id="admin-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% admins.forEach(admin => { %>
+      <div class="admin-card p-4 border rounded-xl shadow hover:shadow-lg transition bg-white dark:bg-gray-800 dark:border-gray-500">
+        <h3 class="font-bold text-lg mb-1 capitalize dark:text-white"><%= admin.firstName %> <%= admin.lastName %></h3>
+        <p class="text-md text-gray-600 dark:text-gray-300"><strong>ایمیل:</strong> <%= admin.email %></p>
+        <p class="text-md font-medium mt-2 dark:text-gray-100"><strong>سطح دسترسی:</strong> <%= admin.role %></p>
+
+        <div class="mt-4 flex justify-between items-center">
+          <!-- <a href="/dashboard/admins/edit/<%= admin._id %>" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition">
+            Edit
+          </a> -->
+        <!-- <button type="submit" data-id="<%= admin._id %>" class="delete-admin-btn px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">
+              Delete
+        </button> -->
+
+
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <!-- </div> -->
+
+</main>
+  <!-- * End of main content -->
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

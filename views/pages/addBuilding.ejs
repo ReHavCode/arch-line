@@ -1,0 +1,196 @@
+
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+    <script src="/dist/js/main.bundle.js" defer></script>
+
+    <title><%= pageTitle %></title>
+</head>
+<body class=" font-sans">
+    
+
+
+    <!-- * Sidebar -->
+      <%- include('../partials/sidebar') %>
+    <!-- * End of sidebar -->
+
+    
+    
+    <!-- * Mobile menu button -->
+    <!-- <div class="md:hidden fixed z-50 right-4 top-4">
+        <button id="sidebar-btn" class="rounded text-gray-800 bg-white p-2 shadow">☰</button>
+    </div> -->
+    <!-- * End of Mobile menu button -->
+
+    <!-- * Main content -->
+  <main class="flex-1 mr-0 md:mr-64  mt-[50px] md:mt-0">
+    <div class="container mx-auto px-10 py-10 rounded-xl border-main-orange border-2 my-4">
+        <h1 class="text-heading-medium font-bold mb-4 text-center text-main-orange"> ثبت پروژه جدید !</h1>
+        <form id="building-form">
+            <!-- * Information building -->
+              <div>
+                <p class="text-body-large mb-2 font-bold">اطلاعات پروژه:</p>
+            <div class="information-container border-2 px-4 py-6 bg-gray-200 rounded-xl border-main-orange grid grid-cols-12 sm:gap-x-2 gap-y-10 md:gap-x-4 lg:gap-x-7 justify-start">
+
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="client">مشتری</label>
+                  <input required class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" name="client" id="client" type="text"></div>
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="title">عنوان</label>
+                  <input required name="title" minlength="5" id="title" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="text"></div>
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="start-date">تاریخ شروع</label><input required min="1970-01-01" max="2026-12-31" name="startDate" id="start-date" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="date"></div>
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="end-date">تاریخ پایان</label><input required  min="2000-01-01" max="2026-12-31" name="endDate" id="end-date" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md" type="date"></div>
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2">
+                  <label for="country">کشور</label>
+                  <select required name="country" id="country" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
+                    <option value="ایران" class="!hover:bg-main-orange">ایران</option>
+                    <option value="آمریکا">آمریکا</option>
+                    <option value="آلمان">آلمان</option> 
+                    <option value="ترکیه">ترکیه</option>
+                    <option value="فرانسه">فرانسه</option>
+                    <option value="کانادا">کانادا</option>  
+                    <option value="ارمنستان">ارمنستان</option>
+                  </select>
+                </div>
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="city">شهر</label>
+                  <select required name="city" id="city" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]">
+                  </select>
+                </div>
+
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="sequare-footage">فوت مربع</label><input required id="sequare-footage" name="squareFootage" class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md h-[42px]" type="number"></div>
+              
+                <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="architects">معمار(ها)</label>
+              <select required name="architects[]" multiple id="architects" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
+                  <option value="Gensler">Gensler</option>
+                  <option value="Foster">Foster</option>
+                  <option value="SOM">SOM</option>
+                  <option value="BIG">BIG</option>
+                  <option value="HDR">HDR</option>
+                  <option value="AECOM">AECOM</option>
+                  <option value="Arup">Arup</option>
+                  <option value="NBBJ">NBBJ</option>
+<option value="Populous">Populous</option>
+<option value="Sasaki">Sasaki</option>
+                </select></div>
+                  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex flex-col gap-y-2"><label for="market-sector">بخش(ها) بازار</label>
+                  <select required name="marketSector[]" multiple id="market-sector" class="h-[42px] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md">
+                    <option value="public sector">بخش عمومی</option>
+                    <option value="education">آموزش و پرورش</option>
+                    <option value="industrial">صنعتی</option>
+                    <option value="healthcare">بهداشتی</option>
+                    <option value="commercial">تجاری</option>
+                    <option value="residential">مسکونی</option>
+                    <option value="office">اداری</option>
+                    <option value="civic">مدنی</option>
+                    <option value="hospitality">ضیافتی</option>
+                                        <option value="mixed-use">استفاده مختلط</option>
+
+                    <option value="retail">خرده فروشی</option>
+                  </select></div>
+
+                     
+                  <div class="flex flex-col gap-y-2 col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3">
+                    <label for="">شناسه پرسنلی مدیر(ان) اجرایی</label>
+
+                    <div class="flex flex-col gap-y-2 col-span-" id="executives-wrapper">
+                      <input required type="number" name="projectExecutiveEmployeeId[]" class="h-[42px] px-4 py-2 rounded-md border focus:ring-2 focus:ring-main-orange focus:outline-none" placeholder="شناسه پرسنلی" required>
+                    </div>
+
+                    <button id="add-btn" type="button" class="text-sm text-main-orange self-start">+ یک مدیر اجرایی دیگر اضافه کنید</button>
+                  </div>
+
+
+               <hr class="col-span-12 border-orange-500 border">
+
+
+
+                <div class="col-span-12 sm:col-span-12 lg:col-span-4 flex flex-col gap-y-2"><label for="summary">خلاصه</label>
+                  <textarea required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="summary" id="summary" placeholder="شرح مختصر و کلی پروژه (1 - 3 خط) ..."></textarea>
+                </div>
+
+             <div class="col-span-12 sm:col-span-12 lg:col-span-8 flex flex-col gap-y-2"><label for="desciption">شرح کامل</label><textarea required class="px-4 py-2 focus:outline-none focus:ring-2 focus:ring-main-orange rounded-md min-h-[140px]" name="description" id="desciption" placeholder="اطلاعات تکمیلی در مورد پروژه ..."></textarea></div>
+
+                <!-- * select map -->
+            </div>
+              </div>
+            <!-- * End of information building -->
+
+           <!-- * Images -->
+               <div class="grid grid-cols-12 lg:gap-x-10 gap-y-4">
+                            <!-- * Map select -->
+               <div class="map col-span-12  max-h-[476px] mt-10">
+                <p class=" text-body-large mb-2 font-bold">انتخاب محل پروژه:</p>
+                <!-- * Search street -->
+                  <div class="search-box grid grid-cols-12">
+                     <input id="map-search" type="text" placeholder="نام خیابان را وارد کنید..." 
+           class="px-4 py-2 border rounded-tl-md focus:outline-none focus:ring-2 focus:ring-main-orange col-span-9 sm:col-span-10">
+               <button id="map-search-btn" type="button" class="bg-main-orange text-white px-3 py-1 rounded-tr-md col-span-3 sm:col-span-2 duration-200 hover:bg-hover-orange">جستجو</button>
+                  </div>
+                  <input type="number" id="latitude" step="any" class="hidden">
+                  <input type="number" id="longitude" step="any" class="hidden">
+                  <div id="map" class="h-[200px] lg:h-[400px] rounded-b-lg z-10"></div>
+              </div>
+              <p id="show-message-fill-map" class="hidden text-red-500 col-span-12">لطفا محل ساختمان را انتخاب کنید.</p>
+              <!-- * End of map select -->
+
+
+            <!-- * Images building -->
+            <div class="images-container col-span-12 grid grid-cols-12 mt-10">
+              <div class="images col-span-12 h-full">
+                  <p class=" text-body-large mb-2 font-bold">تصاویر پروژه:</p>
+                  <div class="building-images w-full border-2 border-solid border-main-orange p-4 rounded-lg">
+                    <label for="file-upload" class="flex flex-col min-h-[100px] lg:min-h-[200px] items-center gap-y-4 py-14 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-main-orange hover:bg-gray-50 duration-400">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7 md:size-10 text-gray-400">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>
+<span class="text-gray-600 text-body-regular text-center">فایل خود را اینجا بکشید و رها کنید یا برای آپلود کلیک کنید</span>
+<input id="file-upload" type="file" class="hidden" multiple >
+
+
+
+                      
+
+                    </label>
+
+<div id="preview" class="flex flex-wrap mt-4 gap-2 justify-center w-full"></div>
+
+                  </div>
+              </div>
+
+
+
+
+
+            </div> 
+            <p id="show-message-fill-building-image" class="text-red-500 hidden col-span-12"></p>
+
+          <button id="add-building-form-btn" class="px-4 py-2 mt-[10px] bg-main-orange text-white rounded-lg min-w-[70px] block" type="submit">ثبت</button>  
+
+
+
+            </div>
+           <!-- * End of images -->
+
+
+            </div>
+
+
+
+          </form>
+          
+    </div>
+  </main>
+  <!-- * End of main content -->
+
+
+
+
+</body>
+</html>
+
+

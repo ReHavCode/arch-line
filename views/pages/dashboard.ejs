@@ -1,0 +1,34 @@
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
+    <script src="/dist/js/main.bundle.js" defer></script>
+    <title><%= pageTitle %></title>
+  </head>
+  <body class="flex h-screen font-sans">
+    <!-- * Sidebar -->
+
+    <!-- * Sidebar -->
+    <%- include('../partials/sidebar') %>
+    <!-- * End of sidebar -->
+
+    <!-- * Mobile menu button -->
+    <!-- <div class="md:hidden fixed z-50 right-4 top-4">
+        <button id="sidebar-btn" class="rounded text-gray-800 bg-white p-2 shadow">☰</button>
+    </div> -->
+    <!-- * End of Mobile menu button -->
+
+    <!-- * Main content -->
+    <main class="flex-1 mr-0 md:mr-64 p-6 mt-[50px] md:mt-0">
+      <h1 class="text-heading-small font-bold mb-4">
+        سلام
+        <span class="capitalize text-main-orange" id="admin-name"
+          ><%= user.firstName %></span
+        >
+        👋, <br />به پنل مدیریت خوش آمدید!
+      </h1>
+    </main>
+    <!-- * End of main content -->
+  </body>
+</html>

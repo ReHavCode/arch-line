@@ -1,0 +1,295 @@
+
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+    <script src="/dist/js/main.bundle.js" defer></script>
+    <title><%= pageTitle   %></title>
+</head>
+<body class=" font-sans bg-white dark:bg-gray-900">
+    
+        <!-- * Header -->
+          <%- include('../partials/header') %>
+    <!-- * End of header -->
+
+
+        <!-- * Hero section -->
+        <%- include('../partials/hero') %>
+    <!-- * End Hero section -->
+
+        <!-- * Project section -->
+        <section class="project-section">
+            <div class="sm:container mx-auto sm:px-10 relative bottom-[190px]">
+                <div class="container mx-auto px-10 sm:px-0">
+                    <div class="flex gap-x-4 justify-between items-center">
+                      <!--  client name -->
+                      <div class="client-and-location flex flex-col md:flex-row gap-x-2">
+                                                   <h1 class="text-sub-medium font-bold text-main-orange capitalize"><%= building.client %></h1>
+                        <p class="text-sub-medium font-bold text-white"><%= building.city %>,<%= building.country %></p>
+
+
+                      </div>
+                      <% if(user && ( user.role === "admin" || user.role === "superadmin")) { %>
+                        <a href="/dashboard/buildings/<%= building._id %>/edit" class="px-3 py-2 bg-main-orange hover:bg-hover-orange duration-150 text-white text-base font-semibold rounded-md">ویرایش</a>
+                      <% } %>
+                </div>
+                <hr class="mb-[70px] mt-[10px] border border-main-orange">
+                </div>
+                
+                <!-- * Project container -->
+                <div class="project-container grid grid-cols-12 sm:gap-x-7 gap-y-7">
+                    <!-- * Project slider  (check) -->
+                    <div class=" project-slider col-span-12 sm:col-span-12 xl:col-span-9">
+                          <div class="swiper modalSwiper h-[360px] sm:h-[432px] lg:h-[432px] xl:h-[615px] 2xl:h-[615px] max-h-[615px]">
+                            <div class="swiper-wrapper h-full">
+
+                            <% building.images.forEach(image => { %>
+                            <div class="swiper-slide h-full bg-cover 2xl:max-h-[615px] bg-center  cursor-pointer gallery-item">
+                              <img src="<%= image.src %>" class="w-full h-full rounded-lg" alt="">
+                            </div>
+
+                            <% }) %>
+
+                            </div>
+                            <div class="swiper-button-next hover:text-main-orange duration-200 !size-7 !text-main-orange"></div>
+                            <div class="swiper-button-prev hover:text-main-orange duration-200 !size-7 !text-main-orange"></div>
+                            <div class="swiper-pagination !text-gray-500!active:bg-main-orange"></div>
+
+                        </div>
+                    </div>
+                    <!-- * End of project slider -->
+                    <!-- * project information  (check) -->
+                    <div class=" project-information max-h-[615px] scrollbar-thin scrollbar-thumb-white scrollbar-track-transparent overflow-x-hidden overflow-y-auto col-span-12 sm:col-span-12 xl:col-span-3 rounded-lg px-7 py-10 bg-[#934723]">
+                        <!-- * Title -->
+                        <div class="title flex flex-col gap-y-2">
+                            <h1 class="text-2xl text-white font-medium text-center">اطلاعات پروژه</h1>
+                            <hr class="border border-main-orange">
+                        </div>
+                        <!-- * End of title -->
+                        <!-- * Information content -->
+                        <div class="flex flex-row md:flex-col content mt-[60px]">
+                             <!-- * Information" -->
+                          <div class="information grid grid-cols-12 gap-10">
+                         <!-- * Client -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 client flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">مشتری</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+                                    <p class="text-sm text-white"><%= building.client %></p>
+                                </div>
+                            </div>
+                            <!-- * Location -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 location flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">موقعیت مکانی</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+                                    <p class="text-sm text-white"><span class="city"><%= building.city %></span>, <span class="country"><%= building.country %></span></p>
+                                </div>
+                            </div>
+                            <!-- * Market Sector(s) -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 market-sector flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">بخش(های) بازار</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+                                    <% building.marketSector.forEach(item => { %>
+                                      <p class="text-sm text-white"><%= item %></p>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            <!-- * Project Executive(s) -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 project-executive flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">مدیر(ان) پروژه</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+                                    <% building.projectExecutive.forEach(item => { %>
+                                      <a class="text-sm block text-white hover:text-main-orange" href="/project-executives/<%= item._id %>"><%= item.firstName %> <%= item.lastName %></a>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            <!-- * Architects(s) -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 architects flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">معمار(ها)</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+                                    <% building.architects.forEach(item => { %>
+                                      <p class="text-sm text-white"><%= item %></p>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            <!-- * Square Footage -->
+                            <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-12 square-footage flex flex-col gap-y-2 border-s-2 border-white px-2">
+                                <h2 class="text-md font-medium text-white">فوت مربع</h2>
+                                <div class="border-s-2 border-main-orange px-2">
+<p class="text-sm text-white"><%= building.squareFootage.toLocaleString() %></p>
+                                    <!-- <p class="text-sm text-white">1,347,000</p> -->
+                                </div>
+                            </div>
+                         </div>
+                        <!-- * End of information -->
+                        </div>
+                        <!-- * End of information content -->
+                        
+                    </div>
+                    <!-- * End of project information -->
+                    <!-- * Project description -->
+                    <div class="order-3 project-decription col-span-12 mt-[10px]">
+                        <p class="border-s-2 border-main-orange bg-gray-100 dark:bg-gray-800 dark:text-white p-10 text-justify text-body-large"><%= building.description %></p>
+                    </div>
+                    <!-- * End of project description -->
+                </div>
+                <!-- * End of project container -->
+            </div>
+        </section>
+        <!-- * End of project -->
+        <!-- * Location section -->
+        <section class="location-section mb-[100px] relative bottom-[40px]">
+          
+            <div class="map-image h-[400px]  border-b-2 border-main-orange flex flex-col md:flex-row">
+
+                <div class="md:w-1/2 h-full bg-main-orange dark:bg-gray-800 md:order-2">
+                    <h2 class="uppercase flex justify-center items-center h-full">
+                        <svg class="size-12 text-black dark:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z"/></svg>
+                        <span class="text-heading-large font-bold text-black dark:text-white">موقعیت مکانی</span></h2>
+                </div>
+
+                <div style="background-image: url('/images/defaults/map.png');" class="md:order-2 bg-center md:w-1/2 h-full bg-cover">
+
+                </div>
+
+            </div>
+        </section>
+        <!-- * End of location section -->
+
+        <!-- * Pictures of project section -->
+        <section class="pictures-project">
+            <div class="container mx-auto px-10">
+                <div class="flex flex-col md:flex-row gap-x-2 mb-[15px] uppercase">
+                    <p class="text-sub-medium font-bold text-black dark:text-white">گالری</p>
+                    <h1 class="text-sub-medium font-bold text-main-orange">پروژه</h1>
+                </div>
+            <hr class="border border-main-orange mb-[40px]">
+                <!-- * tasavir proje bayad foreach beshand ????????????????????????????????????????????? -->
+                <div class="pircures-container grid gap-x-2 gap-y-4 grid-cols-12">
+
+                  <% building.images.forEach(image => { %>
+                    <div class="gallery-item mx-auto cursor-pointer sm:mx-0  aspect-square  col-span-12 sm:col-span-6 md:col-span-6 lg:col-span-4 xl:col-span-3">
+                      <img src="<%= image.src %>" class="w-full h-full" alt="">
+                    </div>
+
+                  <% }) %>
+                
+                </div>
+                <!-- * Modal -->
+                 <div id="galleryModal" class="fixed inset-0 bg-black/80 z-50 hidden justify-center items-center">
+                    <button id="close-modal" class=" text-white text-3xl absolute right-7 top-7">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7 font-bold cursor-pointer">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                    </button>
+
+            <div class="swiper modalSwiper w-[90vw] h-[90vh] max-w-[90vw] max-h-[90vh]">
+    <div class="swiper-wrapper h-full cursor-grab active:cursor-grabbing">
+
+      <% building.images.forEach(image => { %>
+              <div class="swiper-slide flex justify-center items-center h-full">
+        <div class="swiper-zoom-container h-full flex justify-center items-center">
+          <img src="<%= image.src %>" class="object-center max-h-[90vh] object-contain" alt="">
+
+        </div>
+      </div>
+      <% }) %>
+
+
+    </div>
+    <div class="swiper-button-next absolute !text-white hover:!text-hover-orange duration-200 !hidden sm:!block sm:!w-7 sm:!h-7 md:!w-9 md:!h-9"></div>
+    <div class="swiper-button-prev absolute !text-white hover:!text-hover-orange duration-200 !hidden sm:!block sm:!w-7 sm:!h-7 md:!w-9 md:!h-9"></div>
+    <div class="swiper-pagination !text-gray-500!active:bg-main-orange"></div>
+  </div>
+
+
+
+                 </div>
+              </div>
+        </section>
+        <!-- * End pictures of project section -->
+        <!-- * Related projects section * -->
+         <section class="related-projects mt-[100px]">
+            <div class="container mx-auto px-10">
+                <div class="flex flex-col md:flex-row gap-x-2 mb-[15px] uppercase">
+                    <p class="text-sub-medium font-bold text-black dark:text-white">پروژه های</p>
+
+                    <h1 class="text-sub-medium font-bold text-main-orange">مرتبط</h1>
+                </div>
+            <hr class="border border-main-orange mb-[40px]">
+            <!-- * Projects container -->
+              <div class=" min-h-[300px] flex flex-col justify-center mb-[130px]">
+                                <% if(relatedBuildings.length > 0){ %>
+                               <div class="projects-container grid grid-cols-12 gap-y-6 md:gap-x-6">
+
+                    <!-- * Item 1 -->
+
+                <% relatedBuildings.forEach(building => { %>
+                              <% let buildingPosterPath = building.images[0].src %>
+            <div style="background-image: url('<%= buildingPosterPath %>');" class="building-item col-span-12 md:col-span-6 lg:col-span-3 rounded-lg bg-cover bg-center h-[300px] cursor-pointer">
+                  <a href="/buildings/<%= building._id %>">
+                                         <div class="project-item relative group w-full h-full overflow-hidden rounded-lg">
+        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        <div class="absolute inset-0 flex flex-col gap-y-1 justify-end text-left text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+          <h3 class="text-base font-bold border-l-2 border-main-orange border-solid px-1">
+              <!-- * Client -->
+              <%= building.client %>
+          </h3>
+          <h2 class="text-sub-medium leading-[1] font-bold mt-2">
+            <!-- * Title -->
+             <%= building.title %>
+          </h2>
+          <div class="footer-card flex justify-between items-center gap-x-3">
+            <p class="text-sm mt-1 font-semibold">
+              <!-- * summary -->
+              <%= building.summary %>
+            </p>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="max-w-[35px] max-h-[35px] text-main-orange"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m8.25 4.5 7.5 7.5-7.5 7.5"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+                  </a>
+                    </div>
+                <% }) %>
+
+
+                </div>
+                <% }else{ %>
+            <div class="flex justify-center items-center h-full">
+        <p class="text-center text-main-orange text-lg">در حال حاضر هیچ پروژه مرتبطی برای نمایش وجود ندارد.</p>
+       </div>
+                <% } %>
+              </div>
+             <!-- * End of projects container -->
+            </div>
+         </section>
+        <!-- * End of related projects section* -->
+
+
+    <!-- * Footer -->
+         <%- include('../partials/footer') %>
+    <!-- * End of footer -->
+
+
+
+
+</body>
+</html>
+
+

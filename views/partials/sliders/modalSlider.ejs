@@ -1,0 +1,82 @@
+
+
+<!-- * Modal -->
+<div
+  id="galleryModal"
+  class="fixed inset-0 bg-black/80 z-50 justify-center items-center hidden"
+>
+  <button id="close-modal" class="text-white text-3xl absolute right-4 top-4">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+      stroke="currentColor"
+      class="size-6 font-bold cursor-pointer"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M6 18 18 6M6 6l12 12"
+      />
+    </svg>
+  </button>
+
+  <div class="swiper modalSwiper w-[90vw] h-[90vh] max-w-[90vw] max-h-[90vh]">
+    <div class="swiper-wrapper h-full cursor-grab active:cursor-grabbing">
+      <div class="swiper-slide flex justify-center items-center h-full">
+        <div
+          class="swiper-zoom-container h-full flex justify-center items-center"
+        >
+          <img
+            src="../../../public/images/defaults/avatar.png"
+            class="object-center max-h-[90vh] object-contain"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="swiper-slide flex justify-center items-center h-full">
+        <div
+          class="swiper-zoom-container h-full flex justify-center items-center"
+        >
+          <img
+            src="../../../public/images/slider/1121_N11_large.jpg"
+            class="object-center max-h-[90vh] object-contain"
+            alt=""
+          />
+        </div>
+      </div>
+
+      <div class="swiper-slide flex justify-center items-center h-full">
+        <div
+          class="swiper-zoom-container h-full flex justify-center items-center"
+        >
+          <img
+            src="../../../public/images/slider/1121_N11_large.jpg"
+            class="object-center max-h-[90vh] object-contain"
+            alt=""
+          />
+        </div>
+      </div>
+
+      <div class="swiper-slide flex justify-center items-center h-full">
+        <div
+          class="swiper-zoom-container h-full flex justify-center items-center"
+        >
+          <img
+            src="../../../public/images/slider/1121_N11_large.jpg"
+            class="object-center max-h-[90vh] object-contain"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="swiper-button-next absolute !text-white hover:!text-hover-orange duration-200 !hidden sm:!block sm:!w-7 sm:!h-7 md:!w-9 md:!h-9"
+    ></div>
+    <div
+      class="swiper-button-prev absolute !text-white hover:!text-hover-orange duration-200 !hidden sm:!block sm:!w-7 sm:!h-7 md:!w-9 md:!h-9"
+    ></div>
+    <div class="swiper-pagination !text-gray-500!active:bg-main-orange"></div>
+  </div>
+</div>

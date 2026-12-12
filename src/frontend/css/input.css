@@ -1,0 +1,215 @@
+
+
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Vazirmatn", sans-serif;
+  }
+}
+
+@layer utilities {
+  .ltr {
+    direction: ltr;
+  }
+  .rtl {
+    direction: rtl;
+  }
+}
+
+.nav-link.active::after{
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ff671f;
+}
+
+
+
+
+/* * Hero section swiper */
+.heroSwiper {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.heroSwiper .swiper-slide .slide-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 9s ease; 
+}
+
+.heroSwiper .swiper-slide-active .slide-bg {
+  transform: scale(1.07); 
+}
+
+
+/* * Project swiper */
+.btn-swiper-container .swiper-pagination-bullet-active {
+  background-color: #ff671f;
+}
+
+.btn-swiper-container .swiper-pagination-bullet-active:hover , .btn-swiper-container .swiper-pagination-bullet:hover    {
+    opacity: 1;
+    background-color: #ff671f;
+}
+
+
+
+.projectSwiper .swiper-slide {
+  height: 400px; 
+  transition: all 0.5s;
+  max-width: 350px;
+}
+
+.projectSwiper .swiper-slide:hover{
+  box-shadow: 0px 0px 35px  #fd6a26;
+}
+
+/* box shadow - buildings-list */
+.building-item:hover{
+  box-shadow: 0px 0px 20px  #fd6a26;
+}
+
+.projectSwiper .swiper-button-next , .projectSwiper .swiper-button-prev{
+  color: #b4bbc8;
+}
+.navigationSwiper .swiper-button-next , .navigationSwiper .swiper-button-prev{
+  color: #b4bbc8;
+}
+/* Bulet active color */
+.swiper-pagination-bullet-active{
+  background-color: #ff671f !important;
+}
+
+
+/* Hide scroll number inputs */
+@layer utilities {
+  /* Chrome, Safari, Edge, Opera */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Active sidebar link */
+.active-sidebar-link{
+  background-color: #6b7280;
+}
+
+
+option:checked{
+  background-color: #ff671f;
+  color: white;
+}
+
+
+
+/* Choices select box multipart - add building style */
+.choices__inner {
+  min-height: 42px !important;
+  border-radius: 6px !important;
+  border: 2px solid #ff671f;
+}
+
+
+.choices__inner .choices__item {
+  background-color: #ff671f !important; 
+  color: white !important;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  border: none !important;
+}
+
+
+.choices__list--dropdown .choices__item {
+  background-color: white; /* سفید پیش‌فرض */
+  color: black;
+}
+/* ================================================= */
+
+
+/* delete btn project executive employee id (add buuilding) */
+.delete-btn {
+  @apply bg-red-500 text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400;
+}
+.delete-1 {
+  @apply absolute top-1 right-1 text-white bg-red-500 hover:bg-red-700 rounded px-2 py-0.5 text-sm
+}
+
+
+/* sweet alert style sucess message */
+.sucess-title-alert{
+  color: green;
+}
+.alert-timer-bar{
+  background-color: #ff671f !important;
+}
+
+.error-title-alert{
+  /* color: red; */
+  color: #f27474;
+
+}
+
+.warning-title-alert{
+  color: #f8bb86;
+}
+
+.warning-alert-confirm{
+  background-color: #ef4444;
+  color: white;
+}
+
+.warning-alert-confirm:hover{
+  background-color: #df2424;
+}
+
+/* .alert-icon{
+  width: 50px !important;
+  height: 50px !important;
+} */
+
+
+
+.swal-toast-modern {
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-link {
+  @apply block py-2 px-2 rounded-md
+         hover:bg-white/5
+         hover:text-main-orange
+         transition duration-200;
+}
+
+/* For message empty fields */
+  /* .field-error {
+    @apply mt-1 text-sm text-red-600;
+  }
+  .hidden {
+    display: none;
+  } */
